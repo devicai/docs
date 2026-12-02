@@ -120,6 +120,7 @@
               "devic/assistants/rag",
               "devic/assistants/conversation-console",
               "devic/assistants/other-options",
+              "devic/assistants/reasoning-effort",
               {
                 "group": "Guardrails",
                 "expanded": false,
@@ -133,6 +134,13 @@
                 ]
               },
               "devic/assistants/api-execution"
+            ]
+          },
+          {
+            "group": "Workspaces",
+            "pages": [
+              "devic/workspaces/index",
+              "devic/workspaces/api-and-cli"
             ]
           },
           {
@@ -260,6 +268,12 @@
             ]
           },
           {
+            "group": "Models",
+            "pages": [
+              "api-reference/endpoint/get-api-v1-models"
+            ]
+          },
+          {
             "group": "Agents",
             "pages": [
               "api-reference/endpoint/get-api-v1-agents",
@@ -310,7 +324,8 @@
               "api-reference/endpoint/get-api-v1-assistants-identifier-chats-chatuid-search",
               "api-reference/endpoint/post-api-v1-assistants-identifier-chats-chatuid-stop",
               "api-reference/endpoint/post-api-v1-assistants-identifier-chats-chatuid-tool-response",
-              "api-reference/endpoint/get-api-v1-assistants-identifier-chats-chatuid-realtime"
+              "api-reference/endpoint/get-api-v1-assistants-identifier-chats-chatuid-realtime",
+              "api-reference/endpoint/get-api-v1-assistants-identifier-chats-chatuid-stream"
             ]
           },
           {
@@ -320,6 +335,110 @@
               "api-reference/endpoint/post-api-v1-memory-assistants-identifier-core",
               "api-reference/endpoint/patch-api-v1-memory-assistants-identifier-core-entryid",
               "api-reference/endpoint/delete-api-v1-memory-assistants-identifier-core-entryid"
+            ]
+          },
+          {
+            "group": "Workspaces",
+            "pages": [
+              "api-reference/endpoint/get-api-v1-workspaces-me",
+              "api-reference/endpoint/get-api-v1-workspaces",
+              "api-reference/endpoint/post-api-v1-workspaces",
+              "api-reference/endpoint/get-api-v1-workspaces-catalog",
+              "api-reference/endpoint/get-api-v1-workspaces-wid",
+              "api-reference/endpoint/patch-api-v1-workspaces-wid"
+            ]
+          },
+          {
+            "group": "Workspace Threads",
+            "pages": [
+              "api-reference/endpoint/get-api-v1-workspaces-threads",
+              "api-reference/endpoint/get-api-v1-workspaces-direct-messages",
+              "api-reference/endpoint/post-api-v1-workspaces-direct-messages",
+              "api-reference/endpoint/get-api-v1-workspaces-wid-threads",
+              "api-reference/endpoint/post-api-v1-workspaces-wid-threads",
+              "api-reference/endpoint/get-api-v1-workspaces-wid-threads-tid",
+              "api-reference/endpoint/patch-api-v1-workspaces-wid-threads-tid",
+              "api-reference/endpoint/get-api-v1-workspaces-wid-threads-tid-messages",
+              "api-reference/endpoint/post-api-v1-workspaces-wid-threads-tid-messages",
+              "api-reference/endpoint/post-api-v1-workspaces-wid-threads-tid-read",
+              "api-reference/endpoint/post-api-v1-workspaces-wid-threads-tid-unread",
+              "api-reference/endpoint/post-api-v1-workspaces-wid-threads-tid-invocations-runid-action"
+            ]
+          },
+          {
+            "group": "Workspace Files",
+            "pages": [
+              "api-reference/endpoint/get-api-v1-workspaces-wid-documents",
+              "api-reference/endpoint/get-api-v1-workspaces-wid-threads-tid-files",
+              "api-reference/endpoint/get-api-v1-workspaces-wid-threads-tid-files-fileid-download"
+            ]
+          },
+          {
+            "group": "Workspace Configuration",
+            "pages": [
+              "api-reference/endpoint/patch-api-v1-workspaces-wid-consumer-permissions",
+              "api-reference/endpoint/put-api-v1-workspaces-wid-members-useruid",
+              "api-reference/endpoint/delete-api-v1-workspaces-wid-members-useruid",
+              "api-reference/endpoint/get-api-v1-workspaces-wid-assistants",
+              "api-reference/endpoint/post-api-v1-workspaces-wid-assistants",
+              "api-reference/endpoint/get-api-v1-workspaces-wid-assistants-aid",
+              "api-reference/endpoint/patch-api-v1-workspaces-wid-assistants-aid",
+              "api-reference/endpoint/delete-api-v1-workspaces-wid-assistants-aid",
+              "api-reference/endpoint/get-api-v1-workspaces-wid-resources",
+              "api-reference/endpoint/put-api-v1-workspaces-wid-resources",
+              "api-reference/endpoint/get-api-v1-workspaces-wid-knowledge-catalog",
+              "api-reference/endpoint/get-api-v1-workspaces-wid-skills-catalog",
+              "api-reference/endpoint/get-api-v1-workspaces-wid-rules",
+              "api-reference/endpoint/put-api-v1-workspaces-wid-rules",
+              "api-reference/endpoint/get-api-v1-workspaces-wid-rules-history",
+              "api-reference/endpoint/get-api-v1-workspaces-wid-threads-tid-rules",
+              "api-reference/endpoint/put-api-v1-workspaces-wid-threads-tid-rules"
+            ]
+          },
+          {
+            "group": "Workspace Memory",
+            "pages": [
+              "api-reference/endpoint/get-api-v1-workspaces-wid-assistants-aid-memory-core",
+              "api-reference/endpoint/post-api-v1-workspaces-wid-assistants-aid-memory-core",
+              "api-reference/endpoint/patch-api-v1-workspaces-wid-assistants-aid-memory-core-entryid",
+              "api-reference/endpoint/delete-api-v1-workspaces-wid-assistants-aid-memory-core-entryid"
+            ]
+          },
+          {
+            "group": "Workspace Automations",
+            "pages": [
+              "api-reference/endpoint/get-api-v1-workspaces-wid-automations",
+              "api-reference/endpoint/post-api-v1-workspaces-wid-automations",
+              "api-reference/endpoint/post-api-v1-workspaces-wid-automations-schedule-preview",
+              "api-reference/endpoint/get-api-v1-workspaces-wid-automations-capabilities",
+              "api-reference/endpoint/get-api-v1-workspaces-wid-automations-destinations",
+              "api-reference/endpoint/get-api-v1-workspaces-wid-automations-destinations-target-assistants",
+              "api-reference/endpoint/get-api-v1-workspaces-wid-automations-destinations-target-threads",
+              "api-reference/endpoint/get-api-v1-workspaces-wid-automations-destinations-target-threads-tid",
+              "api-reference/endpoint/get-api-v1-workspaces-wid-automations-connections",
+              "api-reference/endpoint/get-api-v1-workspaces-wid-automations-connections-cid-tools",
+              "api-reference/endpoint/get-api-v1-workspaces-wid-automations-triggers",
+              "api-reference/endpoint/get-api-v1-workspaces-wid-automations-triggers-slug",
+              "api-reference/endpoint/put-api-v1-workspaces-wid-automations-automationid-draft",
+              "api-reference/endpoint/get-api-v1-workspaces-wid-automations-automationid",
+              "api-reference/endpoint/delete-api-v1-workspaces-wid-automations-automationid",
+              "api-reference/endpoint/patch-api-v1-workspaces-wid-automations-automationid-settings",
+              "api-reference/endpoint/post-api-v1-workspaces-wid-automations-automationid-action",
+              "api-reference/endpoint/get-api-v1-workspaces-wid-automation-runs",
+              "api-reference/endpoint/get-api-v1-workspaces-wid-automation-runs-runid",
+              "api-reference/endpoint/get-api-v1-workspaces-wid-automation-runs-runid-summary",
+              "api-reference/endpoint/post-api-v1-workspaces-wid-automation-runs-runid-rerun"
+            ]
+          },
+          {
+            "group": "Workspace Integrations",
+            "pages": [
+              "api-reference/endpoint/get-api-v1-workspaces-wid-integrations-catalog",
+              "api-reference/endpoint/get-api-v1-workspaces-wid-connections",
+              "api-reference/endpoint/post-api-v1-workspaces-wid-connections",
+              "api-reference/endpoint/post-api-v1-workspaces-wid-connections-cid-reconnect",
+              "api-reference/endpoint/post-api-v1-workspaces-wid-connections-cid-grant",
+              "api-reference/endpoint/delete-api-v1-workspaces-wid-connections-cid-grant"
             ]
           },
           {
@@ -449,6 +568,8 @@
           {
             "group": "Tenant Admin",
             "pages": [
+              "api-reference/endpoint/post-api-v1-tenant-admin-tenantid-add-usage",
+              "api-reference/endpoint/post-api-v1-tenant-admin-tenantid-subtenants-subtenantid-add-usage",
               "api-reference/endpoint/post-api-v1-tenant-admin-tenantid-tier",
               "api-reference/endpoint/post-api-v1-tenant-admin-tenantid-usage-limits-reset",
               "api-reference/endpoint/post-api-v1-tenant-admin-tenantid-subtenants-subtenantid-tier",
