@@ -13,7 +13,7 @@ Everything that follows — cost, limits, memory, conversations, connected apps 
 
 ## Tenants register themselves
 
-You do not create tenants. The first time a message or an agent run carries a `tenantId`, Devic records it and starts attributing to it.
+You do not create tenants. The first time a message or an agent run carries a `tenantId`, Devic records it and starts attributing to it. Messages that arrive through a [channel](/devic/administration/channels) are attributed too: see [One customer, every channel](/devic/multi-tenant/omnichannel).
 
 ```json
 POST /v1/assistants/support/messages
@@ -62,6 +62,9 @@ Devic fills in what it can and lets you correct it: a display name, an email, a 
   </Card>
   <Card title="Tenant sessions" icon="key" href="/devic/multi-tenant/tenant-sessions">
     Proving which customer is calling, instead of trusting the browser.
+  </Card>
+  <Card title="One customer, every channel" icon="arrows-split-up-and-left" href="/devic/multi-tenant/omnichannel">
+    How email, Slack, Teams and WhatsApp messages are attributed to the same tenant and person.
   </Card>
   <Card title="Memory buckets" icon="layer-group" href="/devic/memory/buckets">
     How memory is partitioned along the same axes.

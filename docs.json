@@ -204,7 +204,8 @@
             "pages": [
               "devic/multi-tenant/index",
               "devic/multi-tenant/usage-limits",
-              "devic/multi-tenant/tenant-sessions"
+              "devic/multi-tenant/tenant-sessions",
+              "devic/multi-tenant/omnichannel"
             ]
           },
           {

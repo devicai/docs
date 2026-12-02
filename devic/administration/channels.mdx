@@ -1,20 +1,23 @@
 ---
 title: "Channels"
-description: "Email, Slack and WhatsApp: the ways in and out of Devic that are not the API."
+description: "Email, Slack, Microsoft Teams and WhatsApp: native ways in and out of Devic that are not the API."
 ---
 
-A **channel** is a way in and out of Devic that is not the API. A message arrives where the person already is — their inbox, their Slack, their phone — starts or continues a run, and the answer goes back the same way.
+A **channel** is a way in and out of Devic that is not the API. A message arrives where the person already is (their inbox, Slack, Teams or phone), starts or continues a run, and the answer goes back the same way.
 
-There are three, and they are set up once here and then attached to individual agents and assistants.
+There are four. Each is set up once here and then attached to individual agents and assistants. All four are native: Devic receives the message, verifies it, keeps the conversation and sends the answer. You do not write or host an adapter.
 
 ![Channels](/images/admin/channels.png)
 
-<Columns cols={3}>
+<Columns cols={2}>
   <Card title="Email" icon="envelope">
     A mailbox an agent can send from, and whose incoming mail can start a run.
   </Card>
   <Card title="Slack" icon="slack">
     A bot in a workspace. It answers where it is mentioned and in the threads it is part of.
+  </Card>
+  <Card title="Microsoft Teams" icon="microsoft">
+    A bot in an organisation. It answers in chats and channels it is added to.
   </Card>
   <Card title="WhatsApp" icon="whatsapp">
     A business number. Someone writes to it and an assistant answers in the chat.
@@ -22,8 +25,12 @@ There are three, and they are set up once here and then attached to individual a
 </Columns>
 
 <Note>
-  Setting a channel up is one thing; deciding **who answers on it** is another. The presence lives here, in Configuration; the binding — which agent or assistant listens, and how it replies — lives on that entity's own **Channels** page.
+  Setting a channel up is one thing; deciding **who answers on it** is another. The presence lives here, in Configuration; the binding (which agent or assistant listens, and how it replies) lives on that entity's own **Channels** page.
 </Note>
+
+<Tip>
+  Every channel attributes its messages to a `tenantId` and `subtenantId`, the same ones the API and the chat widget use. How that works, and how to make one person the same person on every channel, is explained in [One customer, every channel](/devic/multi-tenant/omnichannel).
+</Tip>
 
 ---
 
@@ -42,7 +49,7 @@ There are three, and they are set up once here and then attached to individual a
   Gmail and Outlook have retired or restricted basic authentication, which is why the guided flow exists. If you are configuring either of them by hand and hitting authentication failures, use the native connection instead.
 </Note>
 
-Devic can use its own registered application, or yours — bring your own OAuth client when your organisation requires the consent to be granted to an app you control.
+Devic can use its own registered application, or yours. Bring your own OAuth client when your organisation requires the consent to be granted to an app you control.
 
 ### Aliases
 
@@ -51,7 +58,8 @@ A Gmail account can send as any of its configured aliases, and mail arriving at 
 ### Incoming mail
 
 - **Threading** follows the standard mail headers, so a reply lands in the conversation it belongs to rather than opening a new one.
-- **The tenant** is resolved from the sender, so a customer writing in is attributed to their own tenant automatically.
+- **The tenant** is resolved from the sender: the exact address first, then its domain, as mapped in the directory. A customer writing in is attributed to their own tenant automatically.
+- **A thread cannot change hands.** A reply that arrives from a different tenant than the one the conversation started with is not added to it, and a `Reply-To` pointing outside the customer is not trusted.
 
 ### When a connection breaks
 
@@ -61,7 +69,7 @@ Tokens expire and passwords get changed. A mailbox that can no longer authentica
 
 ## Slack
 
-A Slack app is registered once and then **installed** into as many workspaces as you like — your own, and your customers'. Each installation is a workspace that can reach the same bot.
+A Slack app is registered once and then **installed** into as many workspaces as you like: your own, and your customers'. Each installation is a workspace that can reach the same bot.
 
 Everything the bot may do is the scopes it asks for on the consent screen, and it only answers where it is invited: a channel it has been added to, a thread it is part of, a direct message.
 
@@ -73,9 +81,23 @@ See [Connecting a customer](#connecting-a-customer) below.
 
 ---
 
+## Microsoft Teams
+
+A Teams bot is **your own**: it carries your name and icon, not Devic's. You register it with Microsoft, paste its credentials, and Devic generates the app package to upload to Teams.
+
+If you would rather not create the Azure resources by hand, an administrator can sign in to Azure once and Devic creates the registration and the bot in that Azure subscription. The access is used once and discarded.
+
+<Note>
+  Microsoft no longer issues new multi-tenant bot registrations. A bot registered in one organisation's directory can only answer inside that organisation. To serve a customer's Teams, register the bot in **their** Azure with the guided flow.
+</Note>
+
+Like Slack, it answers in the chats and channels it is part of, and attachments sent to it reach the assistant.
+
+---
+
 ## WhatsApp
 
-A WhatsApp number is either **connected** — you already have one, and bring it — or **bought** from inside Devic, in any of 68 countries. Either way the business account behind it stays yours, and Meta bills its templates to you.
+You **connect** a WhatsApp Business number you already have. The business account behind it stays yours, and Meta bills its templates to you.
 
 <Warning>
   Connecting a WhatsApp number you already use redirects its webhooks immediately and with no overlap. If it is currently feeding another integration, that integration stops receiving messages the moment you connect.
@@ -86,7 +108,7 @@ A WhatsApp number is either **connected** — you already have one, and bring it
 This is Meta's rule, not ours, and it shapes what an assistant can do:
 
 - **Within a day of the person's last message**, anything can be sent freely.
-- **After that**, only an approved template — or a "utility" send, if Meta has approved the business for it.
+- **After that**, only an approved template, or a "utility" send if Meta has approved the business for it.
 
 An answer that cannot go out is **not discarded**. It waits, and goes out the moment the person writes again, ahead of whatever they just said. The binding decides what happens in the meantime: send a utility message, nudge with an approved template, or simply hold.
 
@@ -104,20 +126,20 @@ The picture, the description, the address and the websites people see when they 
 
 ## Connecting a customer
 
-Slack and WhatsApp both answer the same question — *whose message is this?* — and both answer it the same way: with a link that names one of your tenants before it is sent.
+Every channel has to answer the same question: *whose message is this?* All four answer it the same way, with a link that names one of your tenants (and optionally one of their users) before it is sent.
 
 <Steps>
   <Step title="Issue the link">
-    From the tenant's **Channels** panel, or from your own backend through the API. The tenant is frozen into the link when it is made.
+    From the tenant's **Channels** panel, or from your own backend through the [Channels API](/api-reference/endpoint/post-api-v1-channels-invites). The tenant, and the subtenant if you give one, are frozen into the link when it is made.
   </Step>
   <Step title="They open it">
-    Slack shows them a consent screen. WhatsApp shows them a QR, a button that opens the chat with a short code already written, and the code on its own.
+    **Slack** shows a consent screen. **Teams** hands over the app package and a short code. **WhatsApp** shows a QR, a button that opens the chat with a short code already written, and the code on its own. **Email** is sent from your agent's mailbox to one exact address, with a link to accept.
   </Step>
   <Step title="They connect">
-    In Slack, by installing the bot. In WhatsApp, **by sending that message** — there is nothing to install, and the message itself is the proof that the number is theirs.
+    In Slack, by installing the bot. In Teams, by adding the app and sending it the code. In WhatsApp, **by sending that message**: there is nothing to install, and the message itself proves the number is theirs. By email, by accepting.
   </Step>
   <Step title="It is attributed">
-    From then on every message from that workspace or that person carries your `tenantId`, and shows up in that tenant's costs, usage and limits like everything else.
+    From then on every message from that workspace, organisation, number or address carries your `tenantId` (and `subtenantId`), and shows up in that tenant's conversations, costs, usage and limits like everything else.
   </Step>
 </Steps>
 
@@ -125,11 +147,17 @@ Slack and WhatsApp both answer the same question — *whose message is this?* �
   Whoever holds the link decides **whether** to connect, never **to whom**. That is what makes it safe to send through an email, a ticket or a chat message.
 </Note>
 
-Revoking a link stops it working. It does **not** unmap what it already connected — that is a separate and deliberate act, from the directory.
+A link works for a week by default and a month at most, and binds one identity unless you allow more (up to 20, for a company whose staff each write in from their own phone). It can also be set to **require approval**: what connects through it waits until someone approves it in the console, and on WhatsApp the person is told they are waiting.
+
+Revoking a link stops it working. It does **not** unmap what it already connected; that is a separate and deliberate act, from the directory.
+
+### People inside a mapped organisation
+
+Slack and Teams map a whole workspace or organisation to a tenant. The person writing is then matched to one of that tenant's **existing subtenants by email**, when their profile email equals one already recorded for that tenant. The lookup never leaves the tenant. Anyone who does not match is identified by their platform user id.
 
 ### Who is talking without an owner
 
-Not everyone arrives through a link. The **directory** lists every workspace, number and person that has been seen, including the ones mapped to nobody yet, so you can attach them by hand.
+Not everyone arrives through a link. The **directory** lists every workspace, organisation, number, address and person that has been seen, including the ones mapped to nobody yet, so you can attach them by hand. It is also available through the API: `GET /v1/channels/identities`.
 
 A line that should only answer people you have registered can be set to say so: an unknown number gets one fixed sentence, in the language of its own country code, and no run starts.
 
@@ -138,8 +166,8 @@ A line that should only answer people you have registered can be set to say so: 
 ## Related
 
 <CardGroup cols={2}>
-  <Card title="Multi-tenant" icon="users" href="/devic/multi-tenant/index">
-    The tenants these channels attribute messages to.
+  <Card title="One customer, every channel" icon="arrows-split-up-and-left" href="/devic/multi-tenant/omnichannel">
+    What is shared between channels and what is not.
   </Card>
   <Card title="Channels API" icon="code" href="/api-reference/endpoint/post-api-v1-channels-invites">
     Issuing links from your own backend.
