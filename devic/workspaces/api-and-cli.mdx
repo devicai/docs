@@ -66,6 +66,31 @@ covers every workspace you can see, or one with `workspaceId`:
 - Each row carries `unreadCount`, `unreadMentionCount`, `waitingForMe` (a
   question or an approval waiting for you) and `activeRunCount`.
 
+### Search what was said
+
+```bash
+devic ws search factura PO-88123                    # every thread and direct message you can read
+devic ws search --phrase "acción solar" --workspace <wid>
+devic ws search contrato --thread <tid> --workspace <wid> --author <userUID>
+```
+
+[`GET /v1/workspaces/messages/search`](/api-reference/endpoint/get-api-v1-workspaces-messages-search)
+looks in the text of the messages, not in titles:
+
+- Case and accents are ignored. Every word must appear, in any order, and
+  `"quoted words"` count as one term. `mode=phrase` matches the exact text.
+- Fragments match too, such as part of an email, a URL or an identifier.
+- Narrow it with `workspaceId`, `threadId`, `authorId`, `role` or
+  `includeArchived=false`.
+- Results come newest first. Each one carries where it is (`workspaceId`,
+  `threadId`, `seq`), who wrote it, and an `excerpt` with the `highlights`
+  ranges. Read around a result with `GET …/messages?after=<seq-1>`.
+- Page with `cursor` set to the previous `nextCursor`.
+- `searchIncomplete: true` means the search ran out of time before covering
+  everything. Narrow it; it does not mean that nothing matches.
+- Only what you can open is searched. Private requests, conversations you
+  deleted for yourself and threads you don't take part in are left out.
+
 ---
 
 ## Read a thread

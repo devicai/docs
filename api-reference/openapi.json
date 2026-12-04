@@ -6805,6 +6805,107 @@
         "required": [
           "tenantId"
         ]
+      },
+      "WorkspaceMessageSearchHit": {
+        "type": "object",
+        "properties": {
+          "messageId": {
+            "type": "string"
+          },
+          "seq": {
+            "type": "integer",
+            "description": "Position in the thread: read around it with `GET …/messages?after=<seq-1>`"
+          },
+          "workspaceId": {
+            "type": "string"
+          },
+          "workspaceName": {
+            "type": "string",
+            "description": "`Direct messages` for a private conversation"
+          },
+          "threadId": {
+            "type": "string"
+          },
+          "threadTitle": {
+            "type": "string"
+          },
+          "threadKind": {
+            "type": "string",
+            "nullable": true,
+            "description": "`direct` for a private conversation"
+          },
+          "threadArchived": {
+            "type": "boolean"
+          },
+          "directUserUIDs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Participants of a private conversation"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "user",
+              "assistant"
+            ]
+          },
+          "authorId": {
+            "type": "string"
+          },
+          "authorName": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "editedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "excerpt": {
+            "type": "string",
+            "description": "Part of the message around the first match, with whitespace collapsed and `…` where it was cut"
+          },
+          "highlights": {
+            "type": "array",
+            "description": "`[start, end)` of each match inside `excerpt`",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        }
+      },
+      "WorkspaceMessageSearchPage": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WorkspaceMessageSearchHit"
+            }
+          },
+          "hasMore": {
+            "type": "boolean"
+          },
+          "nextCursor": {
+            "type": "string",
+            "nullable": true,
+            "description": "Pass as `cursor` for the next page"
+          },
+          "searchIncomplete": {
+            "type": "boolean",
+            "description": "The search ran out of time before covering everything. Narrow it with `workspaceId` or more words."
+          }
+        }
       }
     },
     "parameters": {
@@ -18721,6 +18822,154 @@
           },
           "404": {
             "description": "Not found"
+          }
+        }
+      }
+    },
+    "/v1/workspaces/messages/search": {
+      "get": {
+        "tags": [
+          "Workspace Threads"
+        ],
+        "summary": "Search messages",
+        "operationId": "searchWorkspaceMessages",
+        "description": "Messages whose text contains `query`, newest first, in every thread and direct message you can read, or in one `workspaceId` / `threadId`. Case and accents are ignored. In `keywords` mode every word must appear in any order, and `\"quoted words\"` count as one term. Fragments match too, such as part of an email or an identifier. Only messages you can open are returned: participants, private requests and conversations you deleted for yourself are respected. If `searchIncomplete` is `true`, the search ran out of time before covering everything: narrow it. It does not mean that nothing matches.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XDevicUser"
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "description": "Text to find (at most 256 characters, 10 terms)",
+            "schema": {
+              "type": "string",
+              "maxLength": 256
+            }
+          },
+          {
+            "name": "mode",
+            "in": "query",
+            "required": false,
+            "description": "`keywords` (default): every word, in any order. `phrase`: the exact text.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "keywords",
+                "phrase"
+              ],
+              "default": "keywords"
+            }
+          },
+          {
+            "name": "workspaceId",
+            "in": "query",
+            "required": false,
+            "description": "Only this workspace",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "threadId",
+            "in": "query",
+            "required": false,
+            "description": "Only this thread",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "authorId",
+            "in": "query",
+            "required": false,
+            "description": "Only messages by this person (userUID) or assistant",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "role",
+            "in": "query",
+            "required": false,
+            "description": "Only messages by people (`user`) or by assistants (`assistant`)",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "user",
+                "assistant"
+              ]
+            }
+          },
+          {
+            "name": "includeArchived",
+            "in": "query",
+            "required": false,
+            "description": "`false` leaves archived threads and workspaces out",
+            "schema": {
+              "type": "boolean",
+              "default": true
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "description": "`nextCursor` of the previous page",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Results to return (at most 100)",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success — wrapped as `{ success: true, data }`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/WorkspaceMessageSearchPage"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request — empty or too long query, too many terms, unknown mode or role, invalid cursor or limit"
+          },
+          "401": {
+            "description": "Unauthorized — missing or invalid credential"
+          },
+          "403": {
+            "description": "Forbidden — acting for someone the credential cannot act for"
+          },
+          "404": {
+            "description": "Not found — the workspace or thread does not exist or you cannot read it"
           }
         }
       }
