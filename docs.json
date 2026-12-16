@@ -52,6 +52,7 @@
                   "devic/mcps/my-mcps/tools-menu",
                   "devic/mcps/my-mcps/configure-tools",
                   "devic/mcps/my-mcps/publish",
+                  "devic/mcps/my-mcps/events",
                   "devic/mcps/my-mcps/sessions",
                   "devic/mcps/my-mcps/sdks-and-widgets",
                   "devic/mcps/my-mcps/integration-with-llms"
