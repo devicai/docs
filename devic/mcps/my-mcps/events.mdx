@@ -26,7 +26,7 @@ Open your MCP and go to the **Events** tab, next to **Tools**. Click **Add event
 | **Description** | When the event fires and what to do with it. The client's model reads it to decide how to react. |
 | **Source endpoint** | A `GET` path of your API, relative to the server URL, e.g. `/orders/events`. |
 | **Arguments** | Filters a subscriber can set, e.g. `storeId`. Text, numbers or yes/no only. |
-| **Payload schema** | JSON Schema of each event's `data`. |
+| **Payload schema** | JSON Schema of each event's `data`: what clients receive. Published so they know the fields before the first event arrives. |
 
 Then click **Save Changes**. You can declare up to 20 events per MCP.
 
@@ -68,8 +68,14 @@ And expects this JSON (also accepted inside `{ "success": true, "data": … }`):
 
 The cursor is yours: any string that lets you continue, such as a timestamp, an id or an offset. Devic never reads it.
 
+### Generate the payload schema
+
+Click **Generate with AI** next to the payload schema. Devic reads your source and suggests the schema from the events it returns: field types, descriptions, formats and which fields can be null. Edit it afterwards in the code editor.
+
+To base it on real data, first use **Test source** without a cursor, trigger an event in your system, then generate. It reads the events after that cursor. With no events, the schema is inferred from the event's name and description, and the editor tells you so.
+
 <Tip>
-Use **Test source** in the Events tab before saving. It calls your endpoint the way the MCP will: first without a cursor, then **Continue from this cursor**. It tells you what doesn't follow the contract and can turn the first event into the payload schema.
+Use **Test source** in the Events tab before saving. It calls your endpoint the way the MCP will: first without a cursor, then **Continue from this cursor**. It tells you what doesn't follow the contract.
 </Tip>
 
 ---
