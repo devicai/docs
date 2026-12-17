@@ -75,8 +75,10 @@ Click **Generate with AI** next to the payload schema. Devic reads your source a
 To base it on real data, first use **Test source** without a cursor, trigger an event in your system, then generate. It reads the events after that cursor. With no events, the schema is inferred from the event's name and description, and the editor tells you so.
 
 <Tip>
-Use **Test source** in the Events tab before saving. It calls your endpoint the way the MCP will: first without a cursor, then **Continue from this cursor**. It tells you what doesn't follow the contract.
+Use **Test source** in the Events tab before saving. It calls your endpoint the way the MCP will: first without a cursor, then **Continue from this cursor**. It tells you what doesn't follow the contract, and which fields of the events don't match the payload schema clients are given.
 </Tip>
+
+Once published, an event your endpoint sends without `eventId`, an ISO `timestamp` or an object `data` is left out: clients get the others. Each time, the session shows it in **Sessions** as **Events left out**, with the reason.
 
 ---
 
