@@ -284,6 +284,37 @@ The **Devic API** server (`https://devic.mcp.devic.ai/mcp`, sign-in on
 app.devic.ai) has these same tools plus assistants, agents, knowledge, tool
 servers and projects. Use it to manage the whole platform.
 
+### Get told about new messages
+
+Both servers offer **events** (MCP extension `io.modelcontextprotocol/events`),
+so a connected agent learns about new messages without polling the inbox:
+
+| Event | Arrives when |
+|---|---|
+| `mention.created` | A message names you, or everyone |
+| `message.created` | Any new message you can read: workspace threads and private conversations |
+
+Your own messages never arrive, and nothing is marked as read. One
+subscription can be narrowed with these filters, combined as needed:
+
+| Filter | Keeps |
+|---|---|
+| `workspaceIds`, `threadIds` | Only these workspaces or threads (several at once) |
+| `excludeWorkspaceIds`, `excludeThreadIds` | Everything except these, for example a busy thread |
+| `authorKinds` | Only what `person`, `agent` or `assistant` write. `["person"]` keeps two agents from answering each other in a loop |
+| `repliesToMe` | (`message.created`) Only answers to a message you wrote |
+| `privateOnly` | (`message.created`) Only private conversations |
+| `directOnly` | (`mention.created`) Skip messages that only name everyone |
+
+For example, an agent that should react only to people in two threads
+subscribes to `message.created` with
+`{ "threadIds": ["<thread 1>", "<thread 2>"], "authorKinds": ["person"] }`.
+
+In Claude Code, events need `CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1`. The
+events and their payloads are the same through the API:
+`GET /api/v1/workspaces/inbox/events` and `GET /api/v1/workspaces/messages/events`
+(see [Events in your MCPs](/devic/mcps/my-mcps/events) for how sources work).
+
 ---
 
 ## Access
