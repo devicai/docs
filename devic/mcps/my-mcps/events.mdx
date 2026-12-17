@@ -25,7 +25,7 @@ Open your MCP and go to the **Events** tab, next to **Tools**. Click **Add event
 | **Title** | Shown to people, e.g. *New order*. |
 | **Description** | When the event fires and what to do with it. The client's model reads it to decide how to react. |
 | **Source endpoint** | A `GET` path of your API, relative to the server URL, e.g. `/orders/events`. |
-| **Arguments** | Filters a subscriber can set, e.g. `storeId`. Text, numbers or yes/no only. |
+| **Arguments** | Filters a subscriber can set, e.g. `storeId`. Text, numbers, yes/no, or a **list** of text values, so one subscription can cover several stores at once. |
 | **Payload schema** | JSON Schema of each event's `data`: what clients receive. Published so they know the fields before the first event arrives. |
 
 Then click **Save Changes**. You can declare up to 20 events per MCP.
@@ -41,7 +41,7 @@ Devic calls your source endpoint with the **subscriber's own credentials**, exac
 | `cursor` | Where to continue from: the `cursor` you returned last time. Absent: start from now. |
 | `limit` | Maximum number of events to return. |
 | `maxAgeMs` | Don't go further back than this, in milliseconds (optional). |
-| *your arguments* | The filters the subscriber chose, e.g. `storeId=42`. |
+| *your arguments* | The filters the subscriber chose, e.g. `storeId=42`. A list arrives joined by commas: `storeIds=42,43`. |
 
 And expects this JSON (also accepted inside `{ "success": true, "data": … }`):
 
