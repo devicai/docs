@@ -1,0 +1,131 @@
+---
+title: "Events"
+description: "Tell MCP clients when something happens in your API, without them asking."
+---
+
+## Overview
+
+Tools let an MCP client **ask** your API. Events let your API **tell** the client something happened: a new order, an assigned ticket, a message that mentions you. A client subscribes once and is notified as each event occurs.
+
+Events follow the MCP events extension (`io.modelcontextprotocol/events`). Devic serves it for you: you only point each event at an endpoint of your API.
+
+<Note>
+Events are available on published **REST** MCPs. MCP Gateway servers (proxies) don't offer them.
+</Note>
+
+---
+
+## Add an event
+
+Open your MCP and go to the **Events** tab, next to **Tools**. Click **Add event** and fill in:
+
+| Field | What it is |
+| --- | --- |
+| **Name** | What clients subscribe to, e.g. `order.created`. Lowercase letters, digits, `_`, `.` or `-`. |
+| **Title** | Shown to people, e.g. *New order*. |
+| **Description** | When the event fires and what to do with it. The client's model reads it to decide how to react. |
+| **Source endpoint** | A `GET` path of your API, relative to the server URL, e.g. `/orders/events`. |
+| **Arguments** | Filters a subscriber can set, e.g. `storeId`. Text, numbers or yes/no only. |
+| **Payload schema** | JSON Schema of each event's `data`: what clients receive. Published so they know the fields before the first event arrives. |
+
+Then click **Save Changes**. You can declare up to 20 events per MCP.
+
+---
+
+## What your endpoint must answer
+
+Devic calls your source endpoint with the **subscriber's own credentials**, exactly as it calls your tools, so an event never reveals more than that person could read. It sends these query parameters:
+
+| Parameter | Meaning |
+| --- | --- |
+| `cursor` | Where to continue from: the `cursor` you returned last time. Absent: start from now. |
+| `limit` | Maximum number of events to return. |
+| `maxAgeMs` | Don't go further back than this, in milliseconds (optional). |
+| *your arguments* | The filters the subscriber chose, e.g. `storeId=42`. |
+
+And expects this JSON (also accepted inside `{ "success": true, "data": … }`):
+
+```json
+{
+  "events": [
+    {
+      "eventId": "ord_981",
+      "timestamp": "2026-12-16T10:15:00Z",
+      "data": { "orderId": "ord_981", "total": 120.5 }
+    }
+  ],
+  "cursor": "opaque-position-after-ord_981",
+  "truncated": false,
+  "hasMore": false
+}
+```
+
+- **Without `cursor`**, return no events, only the cursor for "from now on".
+- **With `cursor`**, return the events after it, oldest first, and the new cursor.
+- `eventId` must be stable and unique: clients use it to skip duplicates.
+- `hasMore: true` means there are more events ready right now.
+- `truncated: true` means you could not go back as far as the cursor asked, so some events were skipped.
+
+The cursor is yours: any string that lets you continue, such as a timestamp, an id or an offset. Devic never reads it.
+
+### Generate the payload schema
+
+Click **Generate with AI** next to the payload schema. Devic reads your source and suggests the schema from the events it returns: field types, descriptions, formats and which fields can be null. Edit it afterwards in the code editor.
+
+To base it on real data, first use **Test source** without a cursor, trigger an event in your system, then generate. It reads the events after that cursor. With no events, the schema is inferred from the event's name and description, and the editor tells you so.
+
+<Tip>
+Use **Test source** in the Events tab before saving. It calls your endpoint the way the MCP will: first without a cursor, then **Continue from this cursor**. It tells you what doesn't follow the contract, and which fields of the events don't match the payload schema clients are given.
+</Tip>
+
+Once published, an event your endpoint sends without `eventId`, an ISO `timestamp` or an object `data` is left out: clients get the others. Each time, the session shows it in **Sessions** as **Events left out**, with the reason.
+
+---
+
+## How clients receive them
+
+Devic offers each event through two delivery modes:
+
+- **Push**: the client keeps one stream open and Devic checks your source every few seconds.
+- **Poll**: the client asks from time to time.
+
+Each server can have up to 100 open streams. Beyond that, clients poll.
+
+Clients need MCP protocol revision **2026-07-28** with events enabled. In **Claude Code** (v2.1.345 or later):
+
+```bash
+claude mcp add --transport http my-mcp https://<slug>.mcp.devic.ai/mcp
+CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1 claude
+```
+
+Then ask: *"Subscribe to order.created for store 42"*. The subscription lasts until you exit or run `/clear`. Connectors added on claude.ai don't receive events yet.
+
+<Note>
+Webhook delivery, which ChatGPT uses, is not available yet.
+</Note>
+
+---
+
+## Through the API
+
+`mcpEvents` is a field of the tool server (`POST` / `PATCH /api/v1/tool-servers`), and `POST /api/v1/tool-servers/{id}/events/test` runs the same check as **Test source**:
+
+```json
+{
+  "mcpEvents": [
+    {
+      "name": "order.created",
+      "title": "New order",
+      "description": "A customer placed an order. Read it with get_order.",
+      "inputSchema": {
+        "type": "object",
+        "properties": { "storeId": { "type": "string", "description": "Only this store" } }
+      },
+      "payloadSchema": { "type": "object", "properties": { "orderId": { "type": "string" } } },
+      "source": { "endpoint": "/orders/events" }
+    }
+  ]
+}
+```
+
+Send `"mcpEvents": []` to remove them.
