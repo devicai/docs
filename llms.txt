@@ -75,16 +75,16 @@
   related: ["Devic Harness — Security & Trust","Devic Harness — Data Processing Agreement (DPA)"]
 - title: "Devic Harness — Data Processing Agreement (DPA)"
   url: https://www.devic.ai/en/dpa
-  one_liner: "Public Data Processing Agreement for Devic Harness, including processor obligations, security measures and contractual annexes."
-  answers: ["Does Devic Harness offer a DPA?","Where can I consult the GDPR data processing terms?","What processor and customer responsibilities, transfer terms, and security measures are described?"]
+  one_liner: "Standard Devic Harness Data Processing Agreement (DPA) v1.0, available for express contractual acceptance, including GDPR processor obligations, security measures and annexes."
+  answers: ["Does Devic Harness offer a DPA?","Where can I consult the GDPR data processing terms?","How can I accept or formalise the standard DPA?","What processor and customer responsibilities, transfer terms, and security measures are described?"]
   key_terms: ["DPA","data processing agreement","GDPR","article 28","processor obligations","data protection","contractual annexes","RGPD"]
   prerequisites: []
   steps: |
-    Read the official agreement and its annexes; consult the applicable contract.
+    Read the standard agreement and its annexes; request formalisation and applicable annexes at info@devic.ai.
   api_surface: |
     Not an API reference; see applicable product documentation.
   constraints: |
-    Consult the agreement and applicable contractual annexes for the actual obligations; this index does not establish additional commitments.
+    Version 1.0 enters into force upon the parties’ express written acceptance and incorporation of the applicable annexes; merely viewing the page does not constitute acceptance. Consult the agreement and applicable annexes.
   examples: |
     Consult the linked official document.
   related: ["Devic Harness — Security & Trust","Devic Harness — Data retention, export and deletion"]
@@ -135,8 +135,8 @@
   related: ["Devic Harness — Security & Trust","Devic Harness — Data Processing Agreement (DPA)"]
 - title: "Devic Harness — Data retention, export and deletion"
   url: https://www.devic.ai/en/dpa#data-retention-export-deletion
-  one_liner: "Information on Devic Harness data retention, portability, return and deletion, including public MCP session and tool-call history."
-  answers: ["How can I access or export Devic Harness data?","Is public MCP session or tool-call history durably retained?","What conditions apply to return, deletion, backups and termination?"]
+  one_liner: "Devic Harness retention, portability, return and deletion, including standard DPA v1.0 deadlines for export, active data deletion and backup expiry."
+  answers: ["How can I access or export Devic Harness data?","Is public MCP session or tool-call history durably retained?","What conditions apply to return, deletion, backups and termination?","What are the 30/30/90-day deadlines under the standard DPA?"]
   key_terms: ["data retention","data export","data portability","data deletion","MCP session history","backups","termination","retención de datos"]
   prerequisites: []
   steps: |
@@ -144,7 +144,7 @@
   api_surface: |
     Not an API reference; see applicable product documentation.
   constraints: |
-    The applicable service and DPA determine retention, return and deletion conditions. Public MCP session and tool-call history is not durably retained.
+    Under the applicable standard DPA, Customer may request return/export before or within 30 calendar days after service ends; active data deletion is due within 30 calendar days after export delivery or expiry of the request period, or earlier if Customer elects deletion as specified in section 10. Backups expire or are deleted within 90 calendar days of active data deletion. Shorter legally required deadlines and mandatory legal retention apply. Public MCP session and tool-call history is not durably retained.
   examples: |
     Consult the linked official document.
   related: ["Devic Harness — Security & Trust","Devic Harness — Data Processing Agreement (DPA)"]
@@ -180,16 +180,16 @@
   related: ["Devic Harness — Seguridad y confianza","Devic Harness — Acuerdo de tratamiento de datos (DPA)"]
 - title: "Devic Harness — Acuerdo de tratamiento de datos (DPA)"
   url: https://www.devic.ai/dpa
-  one_liner: "Acuerdo público de tratamiento de datos de Devic Harness, con obligaciones de las partes, medidas de seguridad y anexos contractuales."
-  answers: ["¿Ofrece Devic Harness un DPA?","¿Dónde consulto las condiciones de tratamiento de datos personales conforme al RGPD?","¿Qué obligaciones, términos de transferencias y medidas de seguridad describe?"]
+  one_liner: "Acuerdo estándar de tratamiento de datos (DPA) v1.0 de Devic Harness, disponible para aceptación contractual expresa, con obligaciones RGPD, medidas de seguridad y anexos."
+  answers: ["¿Ofrece Devic Harness un DPA?","¿Dónde consulto las condiciones de tratamiento de datos personales conforme al RGPD?","¿Cómo puedo aceptar o formalizar el DPA estándar?","¿Qué obligaciones, términos de transferencias y medidas de seguridad describe?"]
   key_terms: ["DPA","acuerdo de tratamiento de datos","RGPD","artículo 28","contrato de encargado","protección de datos","GDPR"]
   prerequisites: []
   steps: |
-    Leer las cláusulas y anexos del DPA y consultar el contrato aplicable.
+    Leer las cláusulas y anexos del DPA estándar; solicitar su formalización y los anexos aplicables en info@devic.ai.
   api_surface: |
     No es una referencia de API; consultar la documentación del producto.
   constraints: |
-    Consultar el acuerdo y los anexos contractuales aplicables; este índice no establece compromisos adicionales.
+    La versión 1.0 entra en vigor mediante aceptación escrita expresa de las partes e incorporación de los anexos aplicables; la mera consulta de la página no constituye aceptación. Consultar el acuerdo y anexos aplicables.
   examples: |
     Consultar el documento oficial enlazado.
   related: ["Devic Harness — Seguridad y confianza","Devic Harness — Retención, exportación y eliminación"]
@@ -240,8 +240,8 @@
   related: ["Devic Harness — Seguridad y confianza","Devic Harness — Acuerdo de tratamiento de datos (DPA)"]
 - title: "Devic Harness — Retención, exportación y eliminación"
   url: https://www.devic.ai/dpa#retencion-exportacion-eliminacion
-  one_liner: "Información sobre retención, portabilidad, devolución y eliminación en Devic Harness, incluido el historial de MCP públicos."
-  answers: ["¿Cómo accedo o exporto los datos de Devic Harness?","¿Se conserva de forma persistente el historial de sesiones y tool calls de MCP públicos?","¿Qué condiciones se aplican a devolución, eliminación, backups y terminación?"]
+  one_liner: "Retención, portabilidad, devolución y eliminación de Devic Harness, incluidos los plazos del DPA estándar v1.0 para exportación, supresión de datos activos y expiración de backups."
+  answers: ["¿Cómo accedo o exporto los datos de Devic Harness?","¿Se conserva de forma persistente el historial de sesiones y tool calls de MCP públicos?","¿Qué condiciones se aplican a devolución, eliminación, backups y terminación?","¿Cuáles son los plazos 30/30/90 días del DPA estándar?"]
   key_terms: ["retención de datos","exportación","portabilidad","eliminación de datos","historial MCP","copias de seguridad","terminación","data retention"]
   prerequisites: []
   steps: |
@@ -249,7 +249,7 @@
   api_surface: |
     No es una referencia de API; consultar la documentación del producto.
   constraints: |
-    Las condiciones dependen del servicio y DPA aplicables. No se conserva de forma persistente el historial de sesiones y tool calls de MCP públicos.
+    Conforme al DPA estándar aplicable, el Cliente puede solicitar devolución/exportación antes o dentro de los 30 días naturales siguientes a la finalización; los datos activos se eliminan en un máximo de 30 días naturales desde la entrega de la exportación o vencimiento del plazo de solicitud, o antes si el Cliente elige supresión según el apartado 10. Los backups se eliminan o expiran en un máximo de 90 días naturales desde la supresión de datos activos. Se respetan plazos legales más breves y conservación legal obligatoria. No se conserva de forma persistente el historial de sesiones y tool calls de MCP públicos.
   examples: |
     Consultar el documento oficial enlazado.
   related: ["Devic Harness — Seguridad y confianza","Devic Harness — Acuerdo de tratamiento de datos (DPA)"]
