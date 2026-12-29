@@ -43,6 +43,336 @@
   examples: |
     Ejemplo rápido: “Usa OpenAI GPT-4, conecta tu base de datos interna como herramienta, y lanza un agente que responda a las FAQ de tu producto en menos de 10 minutos.”
   related: ["Introducción", "Agentes index", "Asistentes index", "MCPs index", "Bases de datos index"]
+- title: "Devic Harness — Security & Trust"
+  url: https://www.devic.ai/en/security
+  one_liner: "Official overview of Devic Harness security controls, access management, European infrastructure, and trust documentation."
+  answers: ["What security controls does Devic Harness provide for a B2B SaaS?","How are customers logically separated?","What data is encrypted at rest?","Where can I find the official DPA, subprocessors, and data policies?","How can I contact Devic about security?"]
+  key_terms: ["security and trust","trust center","enterprise AI","tenant isolation","data security","encryption","GDPR","due diligence","seguridad"]
+  prerequisites: []
+  steps: |
+    Review the official controls and follow the links to the policies relevant to your deployment.
+  api_surface: |
+    Not an API reference; see applicable product documentation.
+  constraints: |
+    The published encryption-at-rest commitment covers credentials and backups. Consult the page for the precise scope; provider certifications are not Devic certifications.
+  examples: |
+    Consult the linked official document.
+  related: ["Devic Harness — Data Processing Agreement (DPA)","Devic.ai — Privacy Policy","Devic Harness — Subprocessors","Devic Harness — Data residency","Devic Harness — AI data privacy and no-training commitment","Devic Harness — Data retention, export and deletion"]
+- title: "Devic.ai — Privacy Policy"
+  url: https://www.devic.ai/en/privacy-policy
+  one_liner: "Corporate privacy policy for Devic.ai, its website, products and services, including how controller and processor roles differ."
+  answers: ["How does Devic process personal data?","When is Devic a controller or processor?","What are the privacy contact, data subject rights, purposes and retention criteria?"]
+  key_terms: ["privacy policy","data controller","data processor","personal data","GDPR","data rights","privacy contact","privacidad"]
+  prerequisites: []
+  steps: |
+    Read the applicable corporate privacy policy and consult the DPA for processing on behalf of a customer.
+  api_surface: |
+    Not an API reference; see applicable product documentation.
+  constraints: |
+    This is the corporate privacy policy, not the DPA; product-specific guarantees retain the stated product scope.
+  examples: |
+    Consult the linked official document.
+  related: ["Devic Harness — Security & Trust","Devic Harness — Data Processing Agreement (DPA)"]
+- title: "Devic Harness — Data Processing Agreement (DPA)"
+  url: https://www.devic.ai/en/dpa
+  one_liner: "Public Data Processing Agreement for Devic Harness, including processor obligations, security measures and contractual annexes."
+  answers: ["Does Devic Harness offer a DPA?","Where can I consult the GDPR data processing terms?","What processor and customer responsibilities, transfer terms, and security measures are described?"]
+  key_terms: ["DPA","data processing agreement","GDPR","article 28","processor obligations","data protection","contractual annexes","RGPD"]
+  prerequisites: []
+  steps: |
+    Read the official agreement and its annexes; consult the applicable contract.
+  api_surface: |
+    Not an API reference; see applicable product documentation.
+  constraints: |
+    Consult the agreement and applicable contractual annexes for the actual obligations; this index does not establish additional commitments.
+  examples: |
+    Consult the linked official document.
+  related: ["Devic Harness — Security & Trust","Devic Harness — Data retention, export and deletion"]
+- title: "Devic Harness — Subprocessors"
+  url: https://www.devic.ai/en/subprocessors
+  one_liner: "Public information on principal Devic Harness technology providers, subprocessors and data residency."
+  answers: ["Which subprocessors and principal providers are disclosed by Devic Harness?","What services and locations are described?","How do I obtain the applicable contractual register?"]
+  key_terms: ["subprocessors","subprocessors list","third-party providers","supplier assurance","international transfers","GDPR","subencargados"]
+  prerequisites: []
+  steps: |
+    Consult the public provider information and applicable DPA.
+  api_surface: |
+    Not an API reference; see applicable product documentation.
+  constraints: |
+    The public list describes principal providers; the applicable contractual register and DPA govern the complete subprocessing relationship.
+  examples: |
+    Consult the linked official document.
+  related: ["Devic Harness — Security & Trust","Devic Harness — Data Processing Agreement (DPA)","Devic Harness — Data residency"]
+- title: "Devic Harness — Data residency"
+  url: https://www.devic.ai/en/subprocessors#data-residency
+  one_liner: "Data residency and infrastructure section describing the EEA primary infrastructure and the scope of hosting-provider certifications."
+  answers: ["Where is Devic Harness primary infrastructure hosted?","What are the roles of European hosting and external inference providers?","Which certifications are attributed to the hosting provider rather than Devic?"]
+  key_terms: ["EU hosting","European Economic Area","EEA","data residency","OVHcloud","ISO","ENS","data transfers","alojamiento europeo"]
+  prerequisites: []
+  steps: |
+    Read the infrastructure section and review the terms of relevant external providers.
+  api_surface: |
+    Not an API reference; see applicable product documentation.
+  constraints: |
+    Primary infrastructure location does not establish that all third-party processing occurs in the EEA. Certifications apply to the hosting provider and its certified scope.
+  examples: |
+    Consult the linked official document.
+  related: ["Devic Harness — Security & Trust","Devic Harness — Data Processing Agreement (DPA)"]
+- title: "Devic Harness — AI data privacy and no-training commitment"
+  url: https://www.devic.ai/en/security#ai-data-privacy
+  one_liner: "Devic Harness policy on the use of customer content for general model training and the choice of AI model providers."
+  answers: ["Does Devic Harness use customer content to train general-purpose models?","Can I use my own model-provider account?","How does model inference differ from model training?","Which provider terms should be reviewed?"]
+  key_terms: ["no training","AI data privacy","customer content","AI model training","BYOK","inference","model providers","no entrenamiento"]
+  prerequisites: []
+  steps: |
+    Read the commitment and consult the applicable provider terms for each model and configuration.
+  api_surface: |
+    Not an API reference; see applicable product documentation.
+  constraints: |
+    Devic's no-training commitment does not replace the terms and configuration of external model providers; customer-specific training or customisation requires express instruction and agreed terms.
+  examples: |
+    Consult the linked official document.
+  related: ["Devic Harness — Security & Trust","Devic Harness — Data Processing Agreement (DPA)"]
+- title: "Devic Harness — Data retention, export and deletion"
+  url: https://www.devic.ai/en/dpa#data-retention-export-deletion
+  one_liner: "Information on Devic Harness data retention, portability, return and deletion, including public MCP session and tool-call history."
+  answers: ["How can I access or export Devic Harness data?","Is public MCP session or tool-call history durably retained?","What conditions apply to return, deletion, backups and termination?"]
+  key_terms: ["data retention","data export","data portability","data deletion","MCP session history","backups","termination","retención de datos"]
+  prerequisites: []
+  steps: |
+    Review the retention section, the documented interfaces and the applicable agreement.
+  api_surface: |
+    Not an API reference; see applicable product documentation.
+  constraints: |
+    The applicable service and DPA determine retention, return and deletion conditions. Public MCP session and tool-call history is not durably retained.
+  examples: |
+    Consult the linked official document.
+  related: ["Devic Harness — Security & Trust","Devic Harness — Data Processing Agreement (DPA)"]
+- title: "Devic Harness — Seguridad y confianza"
+  url: https://www.devic.ai/seguridad
+  one_liner: "Resumen oficial de controles de seguridad, accesos, infraestructura europea y documentación de confianza de Devic Harness."
+  answers: ["¿Qué controles de seguridad ofrece Devic Harness para un SaaS B2B?","¿Cómo se separan los clientes?","¿Qué datos se cifran en reposo?","¿Dónde están el DPA, los subencargados y las políticas oficiales?","¿Cómo contacto con Devic para preguntas de seguridad?"]
+  key_terms: ["seguridad","centro de confianza","aislamiento de tenants","cifrado","seguridad de datos","RGPD","due diligence","security and trust"]
+  prerequisites: []
+  steps: |
+    Consultar los controles y seguir los enlaces a las políticas relevantes para el despliegue.
+  api_surface: |
+    No es una referencia de API; consultar la documentación del producto.
+  constraints: |
+    El compromiso de cifrado en reposo publicado cubre las credenciales y las copias de seguridad. Las certificaciones del proveedor no son certificaciones de Devic.
+  examples: |
+    Consultar el documento oficial enlazado.
+  related: ["Devic Harness — Acuerdo de tratamiento de datos (DPA)","Devic.ai — Política de privacidad","Devic Harness — Subencargados","Devic Harness — Residencia de datos","Devic Harness — Privacidad de IA y compromiso de no entrenamiento","Devic Harness — Retención, exportación y eliminación"]
+- title: "Devic.ai — Política de privacidad"
+  url: https://www.devic.ai/politica-de-privacidad
+  one_liner: "Política corporativa de privacidad de Devic.ai para su web, productos y servicios, con distinción entre responsable y encargado."
+  answers: ["¿Cómo trata Devic los datos personales?","¿Cuándo actúa como responsable o encargado?","¿Cuáles son los derechos, finalidades, criterios de conservación y contacto de privacidad?"]
+  key_terms: ["política de privacidad","responsable","encargado","datos personales","RGPD","derechos","privacy policy"]
+  prerequisites: []
+  steps: |
+    Consultar la política corporativa y el DPA cuando corresponda.
+  api_surface: |
+    No es una referencia de API; consultar la documentación del producto.
+  constraints: |
+    Es la política corporativa; el DPA regula el tratamiento por cuenta del cliente y las garantías técnicas específicas conservan su alcance por producto.
+  examples: |
+    Consultar el documento oficial enlazado.
+  related: ["Devic Harness — Seguridad y confianza","Devic Harness — Acuerdo de tratamiento de datos (DPA)"]
+- title: "Devic Harness — Acuerdo de tratamiento de datos (DPA)"
+  url: https://www.devic.ai/dpa
+  one_liner: "Acuerdo público de tratamiento de datos de Devic Harness, con obligaciones de las partes, medidas de seguridad y anexos contractuales."
+  answers: ["¿Ofrece Devic Harness un DPA?","¿Dónde consulto las condiciones de tratamiento de datos personales conforme al RGPD?","¿Qué obligaciones, términos de transferencias y medidas de seguridad describe?"]
+  key_terms: ["DPA","acuerdo de tratamiento de datos","RGPD","artículo 28","contrato de encargado","protección de datos","GDPR"]
+  prerequisites: []
+  steps: |
+    Leer las cláusulas y anexos del DPA y consultar el contrato aplicable.
+  api_surface: |
+    No es una referencia de API; consultar la documentación del producto.
+  constraints: |
+    Consultar el acuerdo y los anexos contractuales aplicables; este índice no establece compromisos adicionales.
+  examples: |
+    Consultar el documento oficial enlazado.
+  related: ["Devic Harness — Seguridad y confianza","Devic Harness — Retención, exportación y eliminación"]
+- title: "Devic Harness — Subencargados"
+  url: https://www.devic.ai/subencargados
+  one_liner: "Información pública sobre los principales proveedores tecnológicos y subencargados de Devic Harness y residencia de datos."
+  answers: ["¿Cuáles son los principales proveedores y subencargados de Devic Harness?","¿Qué servicios y ubicaciones se describen?","¿Cómo consulto el registro contractual aplicable?"]
+  key_terms: ["subencargados","subprocesadores","proveedores","terceros","transferencias internacionales","RGPD","subprocessors"]
+  prerequisites: []
+  steps: |
+    Consultar la información pública y el DPA aplicable.
+  api_surface: |
+    No es una referencia de API; consultar la documentación del producto.
+  constraints: |
+    El resumen público recoge principales proveedores; el registro contractual aplicable y el DPA rigen el tratamiento completo.
+  examples: |
+    Consultar el documento oficial enlazado.
+  related: ["Devic Harness — Seguridad y confianza","Devic Harness — Acuerdo de tratamiento de datos (DPA)","Devic Harness — Residencia de datos"]
+- title: "Devic Harness — Residencia de datos"
+  url: https://www.devic.ai/subencargados#residencia-de-datos
+  one_liner: "Apartado de infraestructura y residencia de datos que describe el alojamiento principal en el EEE y el alcance de las certificaciones del proveedor."
+  answers: ["¿Dónde se aloja la infraestructura principal de Devic Harness?","¿Cómo se diferencia el alojamiento europeo del tratamiento de inferencia externa?","¿Qué certificaciones corresponden al proveedor y no a Devic?"]
+  key_terms: ["residencia de datos","alojamiento europeo","EEE","OVHcloud","ISO","ENS","transferencias","EU hosting"]
+  prerequisites: []
+  steps: |
+    Consultar el apartado de infraestructura y las condiciones de los proveedores pertinentes.
+  api_surface: |
+    No es una referencia de API; consultar la documentación del producto.
+  constraints: |
+    La ubicación de la infraestructura principal no demuestra que todos los terceros traten datos en el EEE. Las certificaciones corresponden al proveedor y a su alcance certificado.
+  examples: |
+    Consultar el documento oficial enlazado.
+  related: ["Devic Harness — Seguridad y confianza","Devic Harness — Acuerdo de tratamiento de datos (DPA)"]
+- title: "Devic Harness — Privacidad de IA y compromiso de no entrenamiento"
+  url: https://www.devic.ai/seguridad#no-entrenamiento
+  one_liner: "Compromiso de Devic Harness sobre no usar contenidos de clientes para entrenamiento de modelos de uso general y elección de proveedores de IA."
+  answers: ["¿Utiliza Devic Harness mis contenidos para entrenar modelos de uso general?","¿Puedo utilizar mi propia cuenta de proveedor de modelos?","¿En qué se distingue la inferencia del entrenamiento?","¿Qué condiciones de proveedores debo consultar?"]
+  key_terms: ["no entrenamiento","privacidad de IA","entrenamiento de modelos","datos de clientes","BYOK","inferencia","no training"]
+  prerequisites: []
+  steps: |
+    Consultar la política de no entrenamiento y las condiciones de cada proveedor/modelo.
+  api_surface: |
+    No es una referencia de API; consultar la documentación del producto.
+  constraints: |
+    El compromiso de Devic no sustituye las condiciones y configuración de terceros; un entrenamiento o personalización por cuenta del cliente requiere instrucción expresa y condiciones acordadas.
+  examples: |
+    Consultar el documento oficial enlazado.
+  related: ["Devic Harness — Seguridad y confianza","Devic Harness — Acuerdo de tratamiento de datos (DPA)"]
+- title: "Devic Harness — Retención, exportación y eliminación"
+  url: https://www.devic.ai/dpa#retencion-exportacion-eliminacion
+  one_liner: "Información sobre retención, portabilidad, devolución y eliminación en Devic Harness, incluido el historial de MCP públicos."
+  answers: ["¿Cómo accedo o exporto los datos de Devic Harness?","¿Se conserva de forma persistente el historial de sesiones y tool calls de MCP públicos?","¿Qué condiciones se aplican a devolución, eliminación, backups y terminación?"]
+  key_terms: ["retención de datos","exportación","portabilidad","eliminación de datos","historial MCP","copias de seguridad","terminación","data retention"]
+  prerequisites: []
+  steps: |
+    Consultar el apartado de retención, las interfaces documentadas y el acuerdo aplicable.
+  api_surface: |
+    No es una referencia de API; consultar la documentación del producto.
+  constraints: |
+    Las condiciones dependen del servicio y DPA aplicables. No se conserva de forma persistente el historial de sesiones y tool calls de MCP públicos.
+  examples: |
+    Consultar el documento oficial enlazado.
+  related: ["Devic Harness — Seguridad y confianza","Devic Harness — Acuerdo de tratamiento de datos (DPA)"]
+- title: "Devic Harness — Multi-tenancy"
+  url: https://docs.devic.ai/devic/multi-tenant/index
+  one_liner: "Logical tenant separation for SaaS applications using Devic Harness."
+  answers: ["How can I keep customer conversations, memory and connections separate in a multi-tenant SaaS?","How should my application represent tenants and end users?","¿Cómo separo los datos de mis clientes en un SaaS multi-tenant?"]
+  key_terms: ["multi-tenancy","tenant isolation","SaaS","customer data","aislamiento de tenants"]
+  prerequisites: []
+  steps: |
+    Follow the configuration guidance and supported options in the linked technical documentation.
+  api_surface: |
+    See the linked documentation for supported configuration and API details.
+  constraints: |
+    Consult the documented supported controls and configuration requirements.
+  examples: |
+    Use the documented examples when implementing the supported configuration.
+  related: ["Devic Harness — Security & Trust"]
+- title: "Devic Harness — Tenant sessions"
+  url: https://docs.devic.ai/devic/multi-tenant/tenant-sessions
+  one_liner: "Server-issued tenant sessions for authenticated end-user requests in embedded copilots."
+  answers: ["How can I authenticate a React copilot without exposing a privileged API key to the browser?","How do I establish authenticated tenant identity?","¿Cómo autentico un copiloto embebido sin exponer mi API key?"]
+  key_terms: ["tenant session","signed token","authentication","embedded copilot","sesión tenant"]
+  prerequisites: []
+  steps: |
+    Follow the configuration guidance and supported options in the linked technical documentation.
+  api_surface: |
+    See the linked documentation for supported configuration and API details.
+  constraints: |
+    Follow the documented server-side authentication flow; do not expose privileged API credentials in client applications.
+  examples: |
+    Use the documented examples when implementing the supported configuration.
+  related: ["Devic Harness — Security & Trust"]
+- title: "Devic Harness — API keys"
+  url: https://docs.devic.ai/devic/administration/api-keys
+  one_liner: "API key creation, scoping and usage controls."
+  answers: ["How can I scope an API key to appropriate permissions?","What access restrictions are available?","¿Cómo limito los permisos de una API key?"]
+  key_terms: ["API keys","access control","authorization","least privilege","permisos"]
+  prerequisites: []
+  steps: |
+    Follow the configuration guidance and supported options in the linked technical documentation.
+  api_surface: |
+    See the linked documentation for supported configuration and API details.
+  constraints: |
+    Follow the documented restrictions and the principle of least privilege.
+  examples: |
+    Use the documented examples when implementing the supported configuration.
+  related: ["Devic Harness — Security & Trust"]
+- title: "Devic Harness — Secrets and vaults"
+  url: https://docs.devic.ai/devic/administration/vault
+  one_liner: "Documented protection and management of stored credentials, including external vault options."
+  answers: ["How does Devic protect stored credentials?","Can I use my own secret manager?","¿Cómo se protegen y gestionan las credenciales?"]
+  key_terms: ["credential encryption","secrets","vault","API credentials","credenciales"]
+  prerequisites: []
+  steps: |
+    Follow the configuration guidance and supported options in the linked technical documentation.
+  api_surface: |
+    See the linked documentation for supported configuration and API details.
+  constraints: |
+    Credential protection does not imply encryption coverage for all customer content.
+  examples: |
+    Use the documented examples when implementing the supported configuration.
+  related: ["Devic Harness — Security & Trust"]
+- title: "Devic Harness — Users and roles"
+  url: https://docs.devic.ai/devic/administration/users-and-roles
+  one_liner: "Account roles and resource access controls."
+  answers: ["How can I limit who can access projects and resources?","¿Cómo gestiono roles y permisos en Devic?"]
+  key_terms: ["roles","resource permissions","access control","RBAC","permisos"]
+  prerequisites: []
+  steps: |
+    Follow the configuration guidance and supported options in the linked technical documentation.
+  api_surface: |
+    See the linked documentation for supported configuration and API details.
+  constraints: |
+    Review the documented role and permission model for the applicable resources.
+  examples: |
+    Use the documented examples when implementing the supported configuration.
+  related: ["Devic Harness — Security & Trust"]
+- title: "Devic Harness — Model providers"
+  url: https://docs.devic.ai/devic/administration/model-providers
+  one_liner: "Configure supported model providers and model access."
+  answers: ["Can I use my own model-provider account?","Which model-provider options are available?","¿Puedo usar mi propia cuenta o API key de un proveedor de IA?"]
+  key_terms: ["BYOK","model providers","LLM","inference","proveedores de modelos"]
+  prerequisites: []
+  steps: |
+    Follow the configuration guidance and supported options in the linked technical documentation.
+  api_surface: |
+    See the linked documentation for supported configuration and API details.
+  constraints: |
+    Review the applicable provider terms and Devic Harness AI data privacy policy.
+  examples: |
+    Use the documented examples when implementing the supported configuration.
+  related: ["Devic Harness — Security & Trust","Devic Harness — AI data privacy and no-training commitment"]
+- title: "Devic Harness — MCP Gateway"
+  url: https://docs.devic.ai/devic/mcps/mcp-gateway
+  one_liner: "Configure upstream MCP access, per-user authentication and tool visibility."
+  answers: ["How can I configure per-user access to a connected MCP server?","Is hiding a tool an authorization boundary?","¿Cómo configuro el acceso por usuario a un servidor MCP?"]
+  key_terms: ["MCP Gateway","per-user authentication","tool visibility","access governance","acceso MCP"]
+  prerequisites: []
+  steps: |
+    Follow the configuration guidance and supported options in the linked technical documentation.
+  api_surface: |
+    See the linked documentation for supported configuration and API details.
+  constraints: |
+    Hiding tools does not replace upstream authorization; activity visibility does not guarantee durable retention.
+  examples: |
+    Use the documented examples when implementing the supported configuration.
+  related: ["Devic Harness — Security & Trust"]
+- title: "Devic Harness — PII masking"
+  url: https://docs.devic.ai/devic/agents/guardrails/pii
+  one_liner: "Configure optional masking of supported categories of personally identifiable information."
+  answers: ["How can I mask personal data before model input?","¿Cómo enmascaro datos personales en un agente antes de enviarlos al modelo?"]
+  key_terms: ["PII masking","guardrails","data minimisation","enmascaramiento","datos personales"]
+  prerequisites: []
+  steps: |
+    Follow the configuration guidance and supported options in the linked technical documentation.
+  api_surface: |
+    See the linked documentation for supported configuration and API details.
+  constraints: |
+    Masking does not guarantee anonymisation or replace appropriate data handling.
+  examples: |
+    Use the documented examples when implementing the supported configuration.
+  related: ["Devic Harness — Security & Trust"]
 - title: MCPs – Qué son y cómo funcionan
   url: https://docs.devic.ai/devic/mcps/index
   one_liner: Explica el estándar MCP (Model Context Protocol) de Devic y cómo integrar herramientas, APIs y servicios externos.
