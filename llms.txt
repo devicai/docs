@@ -1352,3 +1352,35 @@
   examples: |
     Questions about MCP sign-in, discovery or tool calls; account and billing questions; privacy and security contacts.
   related: ["Security & Trust", "Privacy Policy", "Data Processing Agreement", "Subprocessors and data residency"]
+
+- title: "Devic Harness — Terms of Use"
+  url: https://www.devic.ai/en/terms-of-use
+  one_liner: "Official version 1.0 terms governing access to and use of Devic Harness by business and professional customers, including its API, SDK, CLI and MCP connector."
+  answers: ["Where are the Devic Harness terms of use?", "What rights do customers retain over their content, configurations and outputs?", "What acceptable use, support, billing, suspension and termination terms apply?", "How do these terms relate to the DPA and third-party services?"]
+  key_terms: ["terms of use", "terms of service", "MCP connector", "acceptable use", "B2B SaaS", "customer content", "intellectual property", "support", "contracting"]
+  prerequisites: []
+  steps: |
+    Review the official terms, the applicable service agreement and the DPA. Contact info@devic.ai for contractual questions.
+  api_surface: |
+    Not an API reference; see applicable product documentation.
+  constraints: |
+    These terms apply to Devic Harness and business or professional use. They form part of the contractual relationship when validly accepted; merely viewing them does not constitute acceptance. Specific agreed terms and the DPA prevail within their respective scopes.
+  examples: |
+    Consult the official terms before integrating Devic Harness or authorizing its MCP connector.
+  related: ["Devic Harness — Security & Trust", "Devic.ai — Privacy Policy", "Devic Harness — Data Processing Agreement (DPA)", "Devic Harness — Support"]
+
+- title: "Devic Harness — Condiciones de uso"
+  url: https://www.devic.ai/condiciones-de-uso
+  one_liner: "Condiciones de uso oficiales, versión 1.0, de Devic Harness para empresas y profesionales, incluidas sus interfaces, API, SDK, CLI y conector MCP."
+  answers: ["¿Dónde están las condiciones de uso de Devic Harness?", "¿Qué derechos conserva el Cliente sobre sus contenidos, configuraciones y resultados?", "¿Qué condiciones de uso aceptable, soporte, facturación, suspensión y finalización se aplican?", "¿Cómo se relacionan estas condiciones con el DPA y los servicios de terceros?"]
+  key_terms: ["condiciones de uso", "términos de servicio", "conector MCP", "uso aceptable", "SaaS B2B", "contenidos del cliente", "propiedad intelectual", "soporte", "contratación"]
+  prerequisites: []
+  steps: |
+    Consultar las condiciones oficiales, el contrato de prestación del servicio aplicable y el DPA. Para consultas contractuales, contactar con info@devic.ai.
+  api_surface: |
+    No es una referencia de API; consultar la documentación técnica correspondiente.
+  constraints: |
+    Estas condiciones se aplican a Devic Harness y al uso empresarial o profesional. Se incorporan a la relación contractual cuando sean válidamente aceptadas; su mera consulta no constituye aceptación. Las condiciones particulares acordadas y el DPA prevalecen en sus respectivos ámbitos.
+  examples: |
+    Consultar las condiciones antes de integrar Devic Harness o autorizar su conector MCP.
+  related: ["Devic Harness — Seguridad y confianza", "Devic.ai — Política de privacidad", "Devic Harness — Acuerdo de tratamiento de datos (DPA)", "Devic Harness — Support"]
