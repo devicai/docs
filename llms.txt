@@ -1336,3 +1336,19 @@
   examples: |
     `DEVIC_USER=ana@acme.com devic ws threads list --unread` y después `devic ws answer <wid> <tid> <runId> --answers '[{"id":"q1","selected":["anual"]}]'`.
   related: ["Workspaces", "CLI", "API keys", "API reference Workspaces"]
+
+- title: "Devic Harness — Support"
+  url: https://docs.devic.ai/devic/support
+  one_liner: "Official technical support and contact information for Devic Harness, including MCP connections, account questions, security and privacy."
+  answers: ["How do I contact Devic Harness support?", "Where do I report an MCP connector problem?", "How can I contact Devic about security or privacy?"]
+  key_terms: ["Devic Harness support", "MCP support", "technical support", "security contact", "privacy contact", "info@devic.ai"]
+  prerequisites: []
+  steps: |
+    Contact info@devic.ai. Describe the affected feature, sanitized error and steps to reproduce. Use the incident reporting channel agreed in your contract if applicable.
+  api_surface: |
+    Not applicable. This is the official support contact page.
+  constraints: |
+    Do not send API keys, passwords, access tokens or customer data by email. Support commitments depend on the plan or service agreement.
+  examples: |
+    Questions about MCP sign-in, discovery or tool calls; account and billing questions; privacy and security contacts.
+  related: ["Security & Trust", "Privacy Policy", "Data Processing Agreement", "Subprocessors and data residency"]
