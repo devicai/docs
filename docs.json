@@ -27,7 +27,8 @@
             "pages": [
               "devic/introduction",
               "devic/quickstart",
-              "devic/core-concepts"
+              "devic/core-concepts",
+              "devic/support"
             ]
           },
           {
@@ -699,7 +700,7 @@
     "links": [
       {
         "label": "Support",
-        "href": "mailto:info@devic.ai"
+        "href": "/devic/support"
       }
     ],
     "primary": {
