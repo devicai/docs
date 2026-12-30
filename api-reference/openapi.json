@@ -13187,7 +13187,10 @@
             "description": "Unauthorized - Invalid or missing token"
           },
           "404": {
-            "description": "Thread not found or not awaiting approval"
+            "description": "Thread not found"
+          },
+          "409": {
+            "description": "Thread is not paused for approval"
           },
           "429": {
             "description": "Too Many Requests - Rate limit exceeded"
