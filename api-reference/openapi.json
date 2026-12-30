@@ -6805,6 +6805,910 @@
         "required": [
           "tenantId"
         ]
+      },
+      "MemoryScope": {
+        "type": "object",
+        "properties": {
+          "clientUID": {
+            "type": "string",
+            "description": "Your account"
+          },
+          "tenantId": {
+            "type": "string",
+            "nullable": true
+          },
+          "subtenantId": {
+            "type": "string",
+            "nullable": true
+          },
+          "entityId": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "description": "The bucket the item belongs to"
+      },
+      "MemoryEntity": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "example": "Acme Corp"
+          },
+          "type": {
+            "type": "string",
+            "example": "company"
+          },
+          "summary": {
+            "type": "string",
+            "nullable": true
+          },
+          "attributes": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Properties of the entity"
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Other names that resolve to this entity"
+          },
+          "scope": {
+            "$ref": "#/components/schemas/MemoryScope"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "MemoryFact": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "fact": {
+            "type": "string",
+            "example": "Acme Corp signed the annual plan"
+          },
+          "relation": {
+            "type": "string",
+            "example": "SIGNED"
+          },
+          "sourceEntityId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "sourceEntityName": {
+            "type": "string",
+            "nullable": true
+          },
+          "targetEntityId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "targetEntityName": {
+            "type": "string",
+            "nullable": true
+          },
+          "episodeId": {
+            "type": "string",
+            "nullable": true,
+            "description": "Episode the fact comes from"
+          },
+          "episodeIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Every episode that stated this fact"
+          },
+          "validAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "Since when it is true"
+          },
+          "invalidAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "When it stopped being true. `null` while it still holds."
+          },
+          "expiredAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "scope": {
+            "$ref": "#/components/schemas/MemoryScope"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "score": {
+            "type": "number",
+            "description": "Search results only. Position in the ranking, from 1 (first) down to 0. It is not a similarity or a confidence: the best match of a poor search also gets 1."
+          }
+        }
+      },
+      "MemoryEpisode": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "source": {
+            "type": "string",
+            "example": "text"
+          },
+          "content": {
+            "type": "string"
+          },
+          "sessionId": {
+            "type": "string",
+            "nullable": true
+          },
+          "contentHash": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "processing",
+              "done",
+              "error",
+              "skipped"
+            ],
+            "description": "`pending` until the text has been processed into the graph"
+          },
+          "extraction": {
+            "type": "string",
+            "enum": [
+              "graph",
+              "facts"
+            ]
+          },
+          "speaker": {
+            "type": "string",
+            "nullable": true
+          },
+          "error": {
+            "type": "string",
+            "nullable": true
+          },
+          "occurredAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "processedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "entityCount": {
+            "type": "integer"
+          },
+          "factCount": {
+            "type": "integer"
+          },
+          "scope": {
+            "$ref": "#/components/schemas/MemoryScope"
+          }
+        }
+      },
+      "MemoryGraphQueryResult": {
+        "type": "object",
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": "Values of the RETURN clause, one object per row"
+          },
+          "nodes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": "Entities in the result"
+          },
+          "edges": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": "Facts in the result"
+          }
+        }
+      },
+      "SearchMemoryDto": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 4000,
+            "example": "What plan does Acme Corp have?",
+            "description": "What to look for, in natural language"
+          },
+          "topK": {
+            "type": "integer",
+            "description": "Maximum number of facts",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 10
+          },
+          "includeInvalid": {
+            "type": "boolean",
+            "description": "Include facts that are no longer true. Defaults to `false`, or `true` when `sessionId` is sent."
+          },
+          "answer": {
+            "type": "boolean",
+            "description": "Also write an answer by querying the graph. Defaults to `true`, or `false` when `sessionId` is sent. It cannot be `true` together with `sessionId`."
+          },
+          "sessionId": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Only facts learned in this conversation"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "MemorySearchResult": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "recall": {
+            "type": "object",
+            "properties": {
+              "facts": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/MemoryFact"
+                }
+              },
+              "turns": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": true
+                },
+                "description": "Recent conversation turns"
+              },
+              "context": {
+                "type": "string",
+                "description": "The same result as a text block, ready to add to a prompt"
+              }
+            },
+            "nullable": true,
+            "description": "`null` if this part of the search failed"
+          },
+          "graphAnswer": {
+            "type": "object",
+            "properties": {
+              "cypher": {
+                "type": "string",
+                "description": "The query that was run"
+              },
+              "answer": {
+                "type": "string",
+                "nullable": true
+              },
+              "steps": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": true
+                },
+                "description": "How the query was reached"
+              },
+              "result": {
+                "type": "object",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/MemoryGraphQueryResult"
+                  }
+                ],
+                "nullable": true
+              }
+            },
+            "nullable": true,
+            "description": "`null` if it was not requested or failed"
+          },
+          "errors": {
+            "type": "object",
+            "properties": {
+              "recall": {
+                "type": "string"
+              },
+              "graphAnswer": {
+                "type": "string"
+              }
+            },
+            "description": "Present only when one of the two parts failed"
+          }
+        }
+      },
+      "QueryMemoryGraphDto": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 8000,
+            "example": "MATCH (a)-[r]->(b) RETURN a, r, b LIMIT 20",
+            "description": "openCypher query: one MATCH, an optional WHERE and a RETURN"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "RememberDto": {
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "string",
+            "maxLength": 50000,
+            "example": "Acme Corp moved to the annual plan. Their contact is Laura.",
+            "description": "Text to remember"
+          },
+          "extraction": {
+            "type": "string",
+            "enum": [
+              "graph",
+              "facts"
+            ],
+            "default": "graph",
+            "description": "`graph` extracts entities, relationships and facts. `facts` extracts standalone facts only."
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Label for this text"
+          },
+          "sessionId": {
+            "type": "string",
+            "maxLength": 300,
+            "description": "Conversation it belongs to"
+          },
+          "occurredAt": {
+            "type": "string",
+            "maxLength": 40,
+            "example": "2026-12-01T09:00:00Z",
+            "description": "When it happened, in ISO 8601"
+          }
+        },
+        "required": [
+          "content"
+        ]
+      },
+      "CreateMemoryEntityDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 300,
+            "example": "Acme Corp"
+          },
+          "type": {
+            "type": "string",
+            "maxLength": 60,
+            "example": "company"
+          },
+          "summary": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "attributes": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Properties of the entity"
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 50,
+            "description": "Other names for the same entity"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "UpdateMemoryEntityDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string",
+            "nullable": true,
+            "description": "`null` clears it"
+          },
+          "setAttributes": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Properties to add or replace"
+          },
+          "unsetAttributes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Names of the properties to remove"
+          },
+          "addAliases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Names to add as aliases"
+          }
+        },
+        "minProperties": 1,
+        "description": "Send at least one field."
+      },
+      "MergeMemoryEntitiesDto": {
+        "type": "object",
+        "properties": {
+          "targetId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Entity that remains. Send this or `targetName`."
+          },
+          "targetName": {
+            "type": "string",
+            "example": "Acme Corp",
+            "description": "Name of the entity that remains"
+          },
+          "sourceId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Entity that is absorbed. Send this or `sourceName`."
+          },
+          "sourceName": {
+            "type": "string",
+            "example": "ACME",
+            "description": "Name of the entity that is absorbed"
+          },
+          "strategy": {
+            "type": "string",
+            "enum": [
+              "llm",
+              "deterministic"
+            ],
+            "default": "llm",
+            "description": "How properties are combined. `llm` uses a model to resolve differences; `deterministic` never calls one."
+          },
+          "dryRun": {
+            "type": "boolean",
+            "description": "Return the proposed result without changing anything",
+            "default": false
+          }
+        }
+      },
+      "MergeMemoryEntitiesResult": {
+        "type": "object",
+        "properties": {
+          "dryRun": {
+            "type": "boolean"
+          },
+          "entity": {
+            "$ref": "#/components/schemas/MemoryEntity"
+          },
+          "absorbed": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "name": {
+                "type": "string"
+              }
+            }
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "dropped": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string"
+                },
+                "value": {
+                  "description": "The discarded value"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Values the merge did not keep, and why"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "bridgeFacts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Facts that connected the two entities, which the merge retires"
+          },
+          "strategy": {
+            "type": "string",
+            "enum": [
+              "llm",
+              "deterministic"
+            ],
+            "description": "Strategy actually used"
+          },
+          "report": {
+            "type": "object",
+            "properties": {
+              "repointed": {
+                "type": "integer",
+                "description": "Facts moved to the remaining entity"
+              },
+              "deduped": {
+                "type": "integer",
+                "description": "Moved facts it already had"
+              },
+              "bridgeInvalidated": {
+                "type": "integer",
+                "description": "Facts between the two entities that were invalidated"
+              }
+            },
+            "nullable": true,
+            "description": "`null` in a dry run"
+          },
+          "factsToMove": {
+            "type": "integer",
+            "description": "Dry run only: facts that would move",
+            "nullable": true
+          }
+        }
+      },
+      "CreateMemoryFactDto": {
+        "type": "object",
+        "properties": {
+          "fact": {
+            "type": "string",
+            "maxLength": 4000,
+            "example": "Laura works at Acme Corp",
+            "description": "The statement, in one sentence"
+          },
+          "sourceEntityId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Send this or `sourceEntityName`"
+          },
+          "sourceEntityName": {
+            "type": "string",
+            "example": "Laura"
+          },
+          "targetEntityId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Send this or `targetEntityName`"
+          },
+          "targetEntityName": {
+            "type": "string",
+            "example": "Acme Corp"
+          },
+          "relation": {
+            "type": "string",
+            "maxLength": 120,
+            "default": "RELATES_TO",
+            "example": "WORKS_AT"
+          },
+          "validAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "Since when it is true"
+          },
+          "invalidAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "When it stopped being true"
+          },
+          "supersede": {
+            "type": "boolean",
+            "description": "Invalidate existing facts that this one replaces",
+            "default": true
+          }
+        },
+        "required": [
+          "fact"
+        ]
+      },
+      "UpdateMemoryFactDto": {
+        "type": "object",
+        "properties": {
+          "fact": {
+            "type": "string"
+          },
+          "relation": {
+            "type": "string"
+          },
+          "sourceEntityId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "targetEntityId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "validAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "invalidAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "A date marks the fact as no longer true. `null` makes it current again."
+          }
+        },
+        "minProperties": 1,
+        "description": "Send at least one field."
+      },
+      "McpEventDefinition": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "order.created"
+          },
+          "title": {
+            "type": "string",
+            "example": "New order"
+          },
+          "description": {
+            "type": "string",
+            "example": "A customer placed an order."
+          },
+          "source": {
+            "type": "object",
+            "properties": {
+              "endpoint": {
+                "type": "string",
+                "example": "/orders/events",
+                "description": "`GET` path of your API, relative to the server URL"
+              }
+            },
+            "required": [
+              "endpoint"
+            ]
+          },
+          "inputSchema": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "JSON Schema of the arguments a client can subscribe with"
+          },
+          "payloadSchema": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "JSON Schema of the `data` of each occurrence"
+          }
+        },
+        "required": [
+          "name",
+          "description",
+          "source"
+        ]
+      },
+      "TestMcpEventDto": {
+        "type": "object",
+        "properties": {
+          "event": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/McpEventDefinition"
+              }
+            ],
+            "description": "The event to test. It does not need to be saved."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Read the events after this position"
+          },
+          "arguments": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Subscription arguments, as declared in `inputSchema`"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of events to read",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 5
+          }
+        },
+        "required": [
+          "event"
+        ]
+      },
+      "TestMcpEventResult": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "description": "`true` when there are no problems"
+          },
+          "problems": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "What does not follow the events contract, or why the source could not be called"
+          },
+          "payloadProblems": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Where the data does not match `payloadSchema`"
+          },
+          "page": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "What the source returned: `events`, `cursor`, `truncated` and `hasMore`. Absent if the call failed."
+          },
+          "requestUrl": {
+            "type": "string"
+          },
+          "query": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Query parameters sent to the source"
+          },
+          "executionTimeMs": {
+            "type": "integer"
+          }
+        }
+      },
+      "SuggestMcpEventPayloadSchemaDto": {
+        "type": "object",
+        "properties": {
+          "event": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/McpEventDefinition"
+              }
+            ],
+            "description": "The event to test. It does not need to be saved."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Read the events after this position"
+          },
+          "arguments": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Subscription arguments, as declared in `inputSchema`"
+          }
+        },
+        "required": [
+          "event"
+        ]
+      },
+      "SuggestMcpEventPayloadSchemaResult": {
+        "type": "object",
+        "properties": {
+          "payloadSchema": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Suggested JSON Schema"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "basedOn": {
+            "type": "string",
+            "enum": [
+              "events",
+              "description"
+            ],
+            "description": "`events` when it was inferred from real occurrences, `description` when there were none"
+          },
+          "sampleCount": {
+            "type": "integer",
+            "description": "Occurrences it was based on"
+          },
+          "sourceProblems": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Problems found when reading the source"
+          },
+          "cursor": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "AnswerToolApprovalsDto": {
+        "type": "object",
+        "properties": {
+          "decisions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "toolCallId": {
+                  "type": "string",
+                  "example": "call_abc123",
+                  "description": "ID of the pending tool call"
+                },
+                "approved": {
+                  "type": "boolean",
+                  "description": "`true` runs the tool; `false` rejects it"
+                }
+              },
+              "required": [
+                "toolCallId",
+                "approved"
+              ]
+            },
+            "minItems": 1,
+            "description": "One decision for each pending tool call"
+          }
+        },
+        "required": [
+          "decisions"
+        ]
       }
     },
     "parameters": {
@@ -22944,6 +23848,1317 @@
         "security": [
           {
             "ApiKeyAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/memory/graph/search": {
+      "post": {
+        "operationId": "searchMemory",
+        "summary": "Search memory",
+        "description": "Finds the facts most relevant to a question and, by default, also answers it by querying the graph. The answer uses a language model and can take up to about 45 seconds; send `answer: false` to skip it. If only one of the two parts fails, the other is still returned and `errors` says why. Choose the bucket with `entityId`, `tenantId` and `subtenantId`, or with `assistant`. Administrators and API keys can use any bucket of the account; other users only their own.",
+        "parameters": [
+          {
+            "name": "entityId",
+            "required": false,
+            "in": "query",
+            "description": "Entity part of the bucket. Cannot be combined with `assistant`.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tenantId",
+            "required": false,
+            "in": "query",
+            "description": "Tenant part of the bucket",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "subtenantId",
+            "required": false,
+            "in": "query",
+            "description": "Subtenant part of the bucket",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "assistant",
+            "required": false,
+            "in": "query",
+            "description": "ID or identifier of an assistant, to use the bucket it writes to. Administrators and API keys only.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userUID",
+            "required": false,
+            "in": "query",
+            "description": "With `assistant`, whose bucket to use when its memory is per user",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SearchMemoryDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/MemorySearchResult"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "duration": {
+                          "type": "string",
+                          "example": "42ms"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "401": {
+            "description": "Unauthorized - Invalid or missing token"
+          },
+          "403": {
+            "description": "Forbidden - Not your memory bucket"
+          },
+          "429": {
+            "description": "Too Many Requests - Rate limit exceeded"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "description": "Service Unavailable - `MEMORY_UNAVAILABLE`"
+          }
+        },
+        "tags": [
+          "Memory"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/memory/graph/query": {
+      "post": {
+        "operationId": "queryMemoryGraph",
+        "summary": "Query the memory graph",
+        "description": "Runs a read-only openCypher query over one memory bucket. It supports a subset of the language: one MATCH, WHERE and RETURN. Choose the bucket with `entityId`, `tenantId` and `subtenantId`, or with `assistant`. Administrators and API keys can use any bucket of the account; other users only their own.",
+        "parameters": [
+          {
+            "name": "entityId",
+            "required": false,
+            "in": "query",
+            "description": "Entity part of the bucket. Cannot be combined with `assistant`.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tenantId",
+            "required": false,
+            "in": "query",
+            "description": "Tenant part of the bucket",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "subtenantId",
+            "required": false,
+            "in": "query",
+            "description": "Subtenant part of the bucket",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "assistant",
+            "required": false,
+            "in": "query",
+            "description": "ID or identifier of an assistant, to use the bucket it writes to. Administrators and API keys only.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userUID",
+            "required": false,
+            "in": "query",
+            "description": "With `assistant`, whose bucket to use when its memory is per user",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QueryMemoryGraphDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/MemoryGraphQueryResult"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "duration": {
+                          "type": "string",
+                          "example": "42ms"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "401": {
+            "description": "Unauthorized - Invalid or missing token"
+          },
+          "403": {
+            "description": "Forbidden - Not your memory bucket"
+          },
+          "429": {
+            "description": "Too Many Requests - Rate limit exceeded"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "description": "Service Unavailable - `MEMORY_UNAVAILABLE`"
+          }
+        },
+        "tags": [
+          "Memory"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/memory/graph/remember": {
+      "post": {
+        "operationId": "rememberText",
+        "summary": "Remember text",
+        "description": "Queues a text so its entities, relationships and facts are added to memory. Processing happens in the background: the response returns the queued episode, not the extracted facts. `episode` is `null` when that exact text was already stored. Choose the bucket with `entityId`, `tenantId` and `subtenantId`, or with `assistant`. Administrators and API keys can use any bucket of the account; other users only their own.",
+        "parameters": [
+          {
+            "name": "entityId",
+            "required": false,
+            "in": "query",
+            "description": "Entity part of the bucket. Cannot be combined with `assistant`.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tenantId",
+            "required": false,
+            "in": "query",
+            "description": "Tenant part of the bucket",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "subtenantId",
+            "required": false,
+            "in": "query",
+            "description": "Subtenant part of the bucket",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "assistant",
+            "required": false,
+            "in": "query",
+            "description": "ID or identifier of an assistant, to use the bucket it writes to. Administrators and API keys only.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userUID",
+            "required": false,
+            "in": "query",
+            "description": "With `assistant`, whose bucket to use when its memory is per user",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RememberDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "episode": {
+                          "type": "object",
+                          "allOf": [
+                            {
+                              "$ref": "#/components/schemas/MemoryEpisode"
+                            }
+                          ],
+                          "nullable": true
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "duration": {
+                          "type": "string",
+                          "example": "42ms"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "401": {
+            "description": "Unauthorized - Invalid or missing token"
+          },
+          "403": {
+            "description": "Forbidden - Not your memory bucket"
+          },
+          "429": {
+            "description": "Too Many Requests - Rate limit exceeded"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "description": "Service Unavailable - `MEMORY_UNAVAILABLE`"
+          }
+        },
+        "tags": [
+          "Memory"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/memory/graph/entities": {
+      "post": {
+        "operationId": "createMemoryEntity",
+        "summary": "Create a memory entity",
+        "description": "Adds an entity to the graph. If one with that name already exists, it is updated and `created` is `false`. Choose the bucket with `entityId`, `tenantId` and `subtenantId`, or with `assistant`. Administrators and API keys can use any bucket of the account; other users only their own.",
+        "parameters": [
+          {
+            "name": "entityId",
+            "required": false,
+            "in": "query",
+            "description": "Entity part of the bucket. Cannot be combined with `assistant`.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tenantId",
+            "required": false,
+            "in": "query",
+            "description": "Tenant part of the bucket",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "subtenantId",
+            "required": false,
+            "in": "query",
+            "description": "Subtenant part of the bucket",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "assistant",
+            "required": false,
+            "in": "query",
+            "description": "ID or identifier of an assistant, to use the bucket it writes to. Administrators and API keys only.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userUID",
+            "required": false,
+            "in": "query",
+            "description": "With `assistant`, whose bucket to use when its memory is per user",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateMemoryEntityDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "entity": {
+                          "$ref": "#/components/schemas/MemoryEntity"
+                        },
+                        "created": {
+                          "type": "boolean"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "duration": {
+                          "type": "string",
+                          "example": "42ms"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "401": {
+            "description": "Unauthorized - Invalid or missing token"
+          },
+          "403": {
+            "description": "Forbidden - Not your memory bucket"
+          },
+          "429": {
+            "description": "Too Many Requests - Rate limit exceeded"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "description": "Service Unavailable - `MEMORY_UNAVAILABLE`"
+          }
+        },
+        "tags": [
+          "Memory"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/memory/graph/entities/{id}": {
+      "patch": {
+        "operationId": "updateMemoryEntity",
+        "summary": "Update a memory entity",
+        "description": "Changes the fields you send and keeps the rest. Choose the bucket with `entityId`, `tenantId` and `subtenantId`, or with `assistant`. Administrators and API keys can use any bucket of the account; other users only their own.",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "ID of the entity",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "entityId",
+            "required": false,
+            "in": "query",
+            "description": "Entity part of the bucket. Cannot be combined with `assistant`.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tenantId",
+            "required": false,
+            "in": "query",
+            "description": "Tenant part of the bucket",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "subtenantId",
+            "required": false,
+            "in": "query",
+            "description": "Subtenant part of the bucket",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "assistant",
+            "required": false,
+            "in": "query",
+            "description": "ID or identifier of an assistant, to use the bucket it writes to. Administrators and API keys only.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userUID",
+            "required": false,
+            "in": "query",
+            "description": "With `assistant`, whose bucket to use when its memory is per user",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateMemoryEntityDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/MemoryEntity"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "duration": {
+                          "type": "string",
+                          "example": "42ms"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "401": {
+            "description": "Unauthorized - Invalid or missing token"
+          },
+          "403": {
+            "description": "Forbidden - Not your memory bucket"
+          },
+          "404": {
+            "description": "Entity or fact not found in this bucket"
+          },
+          "409": {
+            "description": "Conflict - Another entity already has that name"
+          },
+          "429": {
+            "description": "Too Many Requests - Rate limit exceeded"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "description": "Service Unavailable - `MEMORY_UNAVAILABLE`"
+          }
+        },
+        "tags": [
+          "Memory"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/memory/graph/entities/merge": {
+      "post": {
+        "operationId": "mergeMemoryEntities",
+        "summary": "Merge memory entities",
+        "description": "Joins two entities that are the same thing. The target remains, the source is absorbed with its facts, and its name becomes an alias. Use `dryRun: true` first to review the result. Choose the bucket with `entityId`, `tenantId` and `subtenantId`, or with `assistant`. Administrators and API keys can use any bucket of the account; other users only their own.",
+        "parameters": [
+          {
+            "name": "entityId",
+            "required": false,
+            "in": "query",
+            "description": "Entity part of the bucket. Cannot be combined with `assistant`.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tenantId",
+            "required": false,
+            "in": "query",
+            "description": "Tenant part of the bucket",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "subtenantId",
+            "required": false,
+            "in": "query",
+            "description": "Subtenant part of the bucket",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "assistant",
+            "required": false,
+            "in": "query",
+            "description": "ID or identifier of an assistant, to use the bucket it writes to. Administrators and API keys only.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userUID",
+            "required": false,
+            "in": "query",
+            "description": "With `assistant`, whose bucket to use when its memory is per user",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MergeMemoryEntitiesDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/MergeMemoryEntitiesResult"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "duration": {
+                          "type": "string",
+                          "example": "42ms"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "401": {
+            "description": "Unauthorized - Invalid or missing token"
+          },
+          "403": {
+            "description": "Forbidden - Not your memory bucket"
+          },
+          "404": {
+            "description": "Entity or fact not found in this bucket"
+          },
+          "429": {
+            "description": "Too Many Requests - Rate limit exceeded"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "description": "Service Unavailable - `MEMORY_UNAVAILABLE`"
+          }
+        },
+        "tags": [
+          "Memory"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/memory/graph/facts": {
+      "post": {
+        "operationId": "createMemoryFact",
+        "summary": "Create a memory fact",
+        "description": "Adds a fact that connects two existing entities. By default, it invalidates the facts it replaces; `invalidated` says how many. Choose the bucket with `entityId`, `tenantId` and `subtenantId`, or with `assistant`. Administrators and API keys can use any bucket of the account; other users only their own.",
+        "parameters": [
+          {
+            "name": "entityId",
+            "required": false,
+            "in": "query",
+            "description": "Entity part of the bucket. Cannot be combined with `assistant`.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tenantId",
+            "required": false,
+            "in": "query",
+            "description": "Tenant part of the bucket",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "subtenantId",
+            "required": false,
+            "in": "query",
+            "description": "Subtenant part of the bucket",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "assistant",
+            "required": false,
+            "in": "query",
+            "description": "ID or identifier of an assistant, to use the bucket it writes to. Administrators and API keys only.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userUID",
+            "required": false,
+            "in": "query",
+            "description": "With `assistant`, whose bucket to use when its memory is per user",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateMemoryFactDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "fact": {
+                          "$ref": "#/components/schemas/MemoryFact"
+                        },
+                        "created": {
+                          "type": "boolean"
+                        },
+                        "invalidated": {
+                          "type": "integer"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "duration": {
+                          "type": "string",
+                          "example": "42ms"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "401": {
+            "description": "Unauthorized - Invalid or missing token"
+          },
+          "403": {
+            "description": "Forbidden - Not your memory bucket"
+          },
+          "404": {
+            "description": "Entity or fact not found in this bucket"
+          },
+          "429": {
+            "description": "Too Many Requests - Rate limit exceeded"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "description": "Service Unavailable - `MEMORY_UNAVAILABLE`"
+          }
+        },
+        "tags": [
+          "Memory"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/memory/graph/facts/{id}": {
+      "patch": {
+        "operationId": "updateMemoryFact",
+        "summary": "Update a memory fact",
+        "description": "Changes the fields you send and keeps the rest. Set `invalidAt` to mark a fact as no longer true without losing its history. Choose the bucket with `entityId`, `tenantId` and `subtenantId`, or with `assistant`. Administrators and API keys can use any bucket of the account; other users only their own.",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "ID of the fact",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "entityId",
+            "required": false,
+            "in": "query",
+            "description": "Entity part of the bucket. Cannot be combined with `assistant`.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tenantId",
+            "required": false,
+            "in": "query",
+            "description": "Tenant part of the bucket",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "subtenantId",
+            "required": false,
+            "in": "query",
+            "description": "Subtenant part of the bucket",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "assistant",
+            "required": false,
+            "in": "query",
+            "description": "ID or identifier of an assistant, to use the bucket it writes to. Administrators and API keys only.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userUID",
+            "required": false,
+            "in": "query",
+            "description": "With `assistant`, whose bucket to use when its memory is per user",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateMemoryFactDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/MemoryFact"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "duration": {
+                          "type": "string",
+                          "example": "42ms"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "401": {
+            "description": "Unauthorized - Invalid or missing token"
+          },
+          "403": {
+            "description": "Forbidden - Not your memory bucket"
+          },
+          "404": {
+            "description": "Entity or fact not found in this bucket"
+          },
+          "429": {
+            "description": "Too Many Requests - Rate limit exceeded"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "description": "Service Unavailable - `MEMORY_UNAVAILABLE`"
+          }
+        },
+        "tags": [
+          "Memory"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/tool-servers/{toolServerId}/events/test": {
+      "post": {
+        "operationId": "testMcpEvent",
+        "summary": "Test an MCP event source",
+        "description": "Calls the event's source endpoint with the credentials of the tool server and checks that the answer follows the [events contract](/devic/mcps/my-mcps/events). The event can be unsaved. A source that fails also returns `200`, with `success: false` and the reasons in `problems`.",
+        "parameters": [
+          {
+            "name": "toolServerId",
+            "required": true,
+            "in": "path",
+            "description": "The unique identifier of the tool server",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TestMcpEventDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TestMcpEventResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid event definition or unknown argument"
+          },
+          "401": {
+            "description": "Unauthorized - Invalid or missing token"
+          },
+          "404": {
+            "description": "Tool server not found"
+          },
+          "429": {
+            "description": "Too Many Requests - Rate limit exceeded"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "tags": [
+          "Tool Servers"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/tool-servers/{toolServerId}/events/payload-schema": {
+      "post": {
+        "operationId": "suggestMcpEventPayloadSchema",
+        "summary": "Suggest an event payload schema",
+        "description": "Reads the event's source and uses a model to suggest the JSON Schema of its data. Without occurrences, it uses the event's name and description. Nothing is saved: add the result to `payloadSchema` of the event yourself. If the suggestion fails, the response is still `200`, with an `error` field and without the `data` wrapper.",
+        "parameters": [
+          {
+            "name": "toolServerId",
+            "required": true,
+            "in": "path",
+            "description": "The unique identifier of the tool server",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SuggestMcpEventPayloadSchemaDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/SuggestMcpEventPayloadSchemaResult"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "duration": {
+                          "type": "string",
+                          "example": "42ms"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid event definition or unknown argument"
+          },
+          "401": {
+            "description": "Unauthorized - Invalid or missing token"
+          },
+          "404": {
+            "description": "Tool server not found"
+          },
+          "429": {
+            "description": "Too Many Requests - Rate limit exceeded"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "tags": [
+          "Tool Servers"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/assistants/{identifier}/chats/{chatUid}/tool-approvals": {
+      "post": {
+        "operationId": "answerToolApprovals",
+        "summary": "Answer tool approvals",
+        "description": "Approves or rejects the tool calls a chat is waiting on. Send one decision for every pending call. The run continues in the background: follow it with the realtime endpoint.",
+        "parameters": [
+          {
+            "name": "identifier",
+            "required": true,
+            "in": "path",
+            "description": "The unique identifier of the assistant specialization",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "chatUid",
+            "required": true,
+            "in": "path",
+            "description": "The unique identifier of the chat conversation",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnswerToolApprovalsDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "chatUid": {
+                          "type": "string"
+                        },
+                        "message": {
+                          "type": "string",
+                          "example": "Tool approval decisions received"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "duration": {
+                          "type": "string",
+                          "example": "42ms"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing, malformed or duplicate decisions"
+          },
+          "401": {
+            "description": "Unauthorized - Invalid or missing token"
+          },
+          "404": {
+            "description": "Assistant not found"
+          },
+          "409": {
+            "description": "Conflict - Nothing is pending, a decision is missing, or it was already resolved"
+          },
+          "429": {
+            "description": "Too Many Requests - Rate limit exceeded"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "tags": [
+          "Assistants"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
           }
         ]
       }

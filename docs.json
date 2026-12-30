@@ -327,6 +327,7 @@
               "api-reference/endpoint/get-api-v1-assistants-identifier-chats-chatuid-search",
               "api-reference/endpoint/post-api-v1-assistants-identifier-chats-chatuid-stop",
               "api-reference/endpoint/post-api-v1-assistants-identifier-chats-chatuid-tool-response",
+              "api-reference/endpoint/post-api-v1-assistants-identifier-chats-chatuid-tool-approvals",
               "api-reference/endpoint/get-api-v1-assistants-identifier-chats-chatuid-realtime",
               "api-reference/endpoint/get-api-v1-assistants-identifier-chats-chatuid-stream"
             ]
@@ -337,7 +338,15 @@
               "api-reference/endpoint/get-api-v1-memory-assistants-identifier-core",
               "api-reference/endpoint/post-api-v1-memory-assistants-identifier-core",
               "api-reference/endpoint/patch-api-v1-memory-assistants-identifier-core-entryid",
-              "api-reference/endpoint/delete-api-v1-memory-assistants-identifier-core-entryid"
+              "api-reference/endpoint/delete-api-v1-memory-assistants-identifier-core-entryid",
+              "api-reference/endpoint/post-api-v1-memory-graph-search",
+              "api-reference/endpoint/post-api-v1-memory-graph-query",
+              "api-reference/endpoint/post-api-v1-memory-graph-remember",
+              "api-reference/endpoint/post-api-v1-memory-graph-entities",
+              "api-reference/endpoint/patch-api-v1-memory-graph-entities-id",
+              "api-reference/endpoint/post-api-v1-memory-graph-entities-merge",
+              "api-reference/endpoint/post-api-v1-memory-graph-facts",
+              "api-reference/endpoint/patch-api-v1-memory-graph-facts-id"
             ]
           },
           {
@@ -460,7 +469,9 @@
               "api-reference/endpoint/get-api-v1-tool-servers-toolserverid-tools-toolname",
               "api-reference/endpoint/patch-api-v1-tool-servers-toolserverid-tools-toolname",
               "api-reference/endpoint/delete-api-v1-tool-servers-toolserverid-tools-toolname",
-              "api-reference/endpoint/post-api-v1-tool-servers-toolserverid-tools-toolname-test"
+              "api-reference/endpoint/post-api-v1-tool-servers-toolserverid-tools-toolname-test",
+              "api-reference/endpoint/post-api-v1-tool-servers-toolserverid-events-test",
+              "api-reference/endpoint/post-api-v1-tool-servers-toolserverid-events-payload-schema"
             ]
           },
           {
