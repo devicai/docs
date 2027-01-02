@@ -8,116 +8,165 @@ The available tools depend on your Devic permissions and the OAuth scopes you ap
 
 Read-only requests can still return sensitive information. Review the target resource and any external effects before approving actions such as running agents or deleting documents.
 
+## How to read the reference
+
+The tables show required top-level arguments and the resource scope used by each operation. A required `body` is a JSON object. The last column lists required fields inside it. Check the current `inputSchema` for optional filters, nested objects and allowed values. A dash means no required fields are listed at that level.
+
+A write scope can be required by a search endpoint. Review the operation itself before approving changes. [Authentication and permissions](/devic/mcp-server/permissions).
+
+## Example calls
+
+| Task | Input and output |
+| --- | --- |
+| List projects | [Arguments and sample result](/devic/mcp-server/quickstart) |
+| Inspect a thread | [Filter by state and read costs](/devic/mcp-server/inspect-runs) |
+| Attach a document | [Choose the correct target ID](/devic/mcp-server/test-assistant) |
+| Edit a document | [Preview and verify the replacement text](/devic/mcp-server/update-knowledge) |
+
+## Tool catalog
+
 <AccordionGroup>
   <Accordion title="Assistants">
-    - `assistants_list` — List assistants
-    - `assistants_get` — Get assistant settings
-    - `assistants_create` — Create an assistant
-    - `assistants_update` — Update an assistant
-    - `assistants_delete` — Delete an assistant
-    - `assistants_send_message` — Send a message
-    - `assistants_list_chats` — List conversations
-    - `assistants_filter_chats` — Search conversations
-    - `assistants_get_chat` — Read a conversation
-    - `assistants_get_chat_realtime` — Check live conversation status
-    - `assistants_stop_chat` — Stop a conversation run
-    - `assistants_answer_tool_approvals` — Approve or reject tool calls
+
+    | Tool | Action | Scope | Arguments | Body fields |
+    | --- | --- | --- | --- | --- |
+    | `assistants_list` | List assistants | `assistants:read` | — | — |
+    | `assistants_get` | Get an assistant | `assistants:read` | `identifier` | — |
+    | `assistants_create` | Create an assistant | `assistants:write` | `body` | `name` |
+    | `assistants_update` | Update an assistant | `assistants:write` | `identifier`, `body` | — |
+    | `assistants_delete` | Delete an assistant | `assistants:write` | `identifier` | — |
+    | `assistants_send_message` | Send a message to an assistant | `assistants:write` | `identifier`, `body` | `message` |
+    | `assistants_list_chats` | List an assistant's conversations | `assistants:read` | `identifier` | — |
+    | `assistants_filter_chats` | Search conversations | `assistants:write` | `body` | — |
+    | `assistants_get_chat` | Get a conversation | `assistants:read` | `identifier`, `chatUid` | — |
+    | `assistants_get_chat_realtime` | Get a conversation's live status | `assistants:read` | `identifier`, `chatUid` | — |
+    | `assistants_stop_chat` | Stop a conversation run | `assistants:write` | `identifier`, `chatUid` | — |
+    | `assistants_answer_tool_approvals` | Approve or reject tool calls | `assistants:write` | `identifier`, `chatUid`, `body` | `decisions` |
+
   </Accordion>
   <Accordion title="Agents">
-    - `agents_list` — List agents
-    - `agents_get` — Get agent settings
-    - `agents_create` — Create an agent
-    - `agents_update` — Update an agent
-    - `agents_delete` — Delete an agent
-    - `agents_create_thread` — Run an agent in a new thread
-    - `agents_list_threads` — List agent threads
-    - `agents_get_thread` — Read a thread
-    - `agents_add_thread_message` — Continue a thread with a message
-    - `agents_handle_approval` — Approve or reject an action
-    - `agents_complete_thread` — Finish a thread
-    - `agents_pause_thread` — Pause a thread
-    - `agents_resume_thread` — Resume a thread
-    - `agents_get_cost_summary` — Get an agent’s cost summary
+
+    | Tool | Action | Scope | Arguments | Body fields |
+    | --- | --- | --- | --- | --- |
+    | `agents_list` | List agents | `agents:read` | — | — |
+    | `agents_get` | Get an agent | `agents:read` | `agentId` | — |
+    | `agents_create` | Create an agent | `agents:write` | `body` | `name` |
+    | `agents_update` | Update an agent | `agents:write` | `agentId`, `body` | — |
+    | `agents_delete` | Delete an agent | `agents:write` | `agentId` | — |
+    | `agents_create_thread` | Run an agent (create a thread) | `agents:write` | `agentId` | — |
+    | `agents_list_threads` | List an agent's threads | `agents:read` | `agentId` | — |
+    | `agents_get_thread` | Get an agent thread | `agents:read` | `threadId` | — |
+    | `agents_add_thread_message` | Send a message to an agent thread | `agents:write` | `threadId`, `body` | `message` |
+    | `agents_handle_approval` | Approve or reject an agent action | `agents:write` | `threadId`, `body` | `action` |
+    | `agents_complete_thread` | Finish an agent thread | `agents:write` | `threadId`, `body` | `state` |
+    | `agents_pause_thread` | Pause an agent thread | `agents:write` | `threadId` | — |
+    | `agents_resume_thread` | Resume an agent thread | `agents:write` | `threadId` | — |
+    | `agents_get_cost_summary` | Get an agent's cost summary | `agents:read` | `agentId` | — |
+
   </Accordion>
   <Accordion title="Knowledge & skills">
-    - `documents_list` — List knowledge documents
-    - `documents_get` — Read a document
-    - `documents_create` — Create a Markdown document
-    - `documents_update` — Edit a document
-    - `documents_delete` — Delete a document
-    - `documents_list_versions` — List document versions
-    - `documents_revert_version` — Restore an earlier version
-    - `documents_attach` — Attach a document
-    - `documents_detach` — Detach a document
-    - `documents_list_folders` — List folders
-    - `documents_create_folder` — Create a folder
-    - `documents_update_folder` — Edit a folder
-    - `documents_delete_folder` — Delete a folder
-    - `documents_list_skills` — List skills
-    - `documents_scaffold_skill` — Scaffold a skill
-    - `documents_get_skill_tree` — Read a skill’s file tree
-    - `documents_list_skill_tags` — List skill tags
+
+    | Tool | Action | Scope | Arguments | Body fields |
+    | --- | --- | --- | --- | --- |
+    | `documents_list` | List knowledge documents | `documents:read` | — | — |
+    | `documents_get` | Get a document | `documents:read` | `id` | — |
+    | `documents_create` | Create a markdown document | `documents:write` | `body` | `name`, `markdownContent` |
+    | `documents_update` | Update a document | `documents:write` | `id`, `body` | — |
+    | `documents_delete` | Delete a document | `documents:write` | `id` | — |
+    | `documents_list_versions` | List document versions | `documents:read` | `id` | — |
+    | `documents_revert_version` | Revert a document | `documents:write` | `id`, `version` | — |
+    | `documents_attach` | Attach a document | `documents:write` | `id`, `body` | `targetType`, `targetId` |
+    | `documents_detach` | Detach a document | `documents:write` | `id`, `body` | `targetType`, `targetId` |
+    | `documents_list_folders` | List document folders | `documents:read` | — | — |
+    | `documents_create_folder` | Create a document folder | `documents:write` | `body` | `name` |
+    | `documents_update_folder` | Update a document folder | `documents:write` | `id`, `body` | — |
+    | `documents_delete_folder` | Delete a document folder | `documents:write` | `id` | — |
+    | `documents_list_skills` | List skills | `documents:read` | — | — |
+    | `documents_scaffold_skill` | Scaffold a skill | `documents:write` | `body` | `name` |
+    | `documents_get_skill_tree` | Get a skill's files | `documents:read` | `id` | — |
+    | `documents_list_skill_tags` | List skill tags | `documents:read` | — | — |
+
   </Accordion>
   <Accordion title="Memory">
-    - `memory_list_buckets` — List memory buckets
-    - `memory_get_graph` — Get a graph overview
-    - `memory_search` — Search memory
-    - `memory_query_graph` — Query a graph with openCypher
-    - `memory_list_entities` — List or find entities
-    - `memory_get_entity` — Get an entity
-    - `memory_explore` — Explore related entities
-    - `memory_list_facts` — List facts
-    - `memory_get_fact_evidence` — Get evidence for a fact
-    - `memory_list_episodes` — List episodes
-    - `memory_remember` — Add text to memory
-    - `memory_create_entity` — Create an entity
-    - `memory_update_entity` — Edit an entity
-    - `memory_delete_entity` — Delete an entity
-    - `memory_merge_entities` — Merge two entities
-    - `memory_create_fact` — Create a relationship
-    - `memory_update_fact` — Update a relationship
-    - `memory_delete_fact` — Invalidate or delete a fact
+
+    | Tool | Action | Scope | Arguments | Body fields |
+    | --- | --- | --- | --- | --- |
+    | `memory_list_buckets` | List memory buckets | `memory:read` | — | — |
+    | `memory_get_graph` | Memory graph overview | `memory:read` | — | — |
+    | `memory_search` | Search a memory graph | `memory:read` | `body` | `query` |
+    | `memory_query_graph` | Query a memory graph (openCypher) | `memory:read` | `body` | `query` |
+    | `memory_list_entities` | List or find memory nodes | `memory:read` | — | — |
+    | `memory_get_entity` | Get a memory node | `memory:read` | `id` | — |
+    | `memory_explore` | Explore around a memory node | `memory:read` | — | — |
+    | `memory_list_facts` | List memory facts | `memory:read` | — | — |
+    | `memory_get_fact_evidence` | Where a memory fact comes from | `memory:read` | `id` | — |
+    | `memory_list_episodes` | List memory episodes | `memory:read` | — | — |
+    | `memory_remember` | Remember text in a memory graph | `memory:write` | `body` | `content` |
+    | `memory_create_entity` | Create a memory node | `memory:write` | `body` | `name` |
+    | `memory_update_entity` | Edit a memory node | `memory:write` | `id`, `body` | — |
+    | `memory_delete_entity` | Delete a memory node | `memory:write` | `id` | — |
+    | `memory_merge_entities` | Merge two memory nodes | `memory:write` | `body` | — |
+    | `memory_create_fact` | Create a memory relationship | `memory:write` | `body` | `fact` |
+    | `memory_update_fact` | Edit a memory relationship | `memory:write` | `id`, `body` | — |
+    | `memory_delete_fact` | Invalidate or delete a memory fact | `memory:write` | `id` | — |
+
   </Accordion>
   <Accordion title="Tool servers">
-    - `tool_servers_list` — List tool servers
-    - `tool_servers_get` — Get a tool server
-    - `tool_servers_delete` — Delete a server
-    - `tool_servers_clone` — Clone a server
-    - `tool_servers_list_tools` — List a server’s tools
-    - `tool_servers_get_tool` — Get a tool
-    - `tool_servers_add_tool` — Add a tool
-    - `tool_servers_update_tool` — Edit a tool
-    - `tool_servers_delete_tool` — Delete a tool
-    - `tool_servers_get_definition` — Get a server definition
+
+    | Tool | Action | Scope | Arguments | Body fields |
+    | --- | --- | --- | --- | --- |
+    | `tool_servers_list` | List tool servers | `tools:read` | — | — |
+    | `tool_servers_get` | Get a tool server | `tools:read` | `toolServerId` | — |
+    | `tool_servers_delete` | Delete a tool server | `tools:write` | `toolServerId` | — |
+    | `tool_servers_clone` | Clone a tool server | `tools:write` | `toolServerId` | — |
+    | `tool_servers_list_tools` | List a tool server's tools | `tools:read` | `toolServerId` | — |
+    | `tool_servers_get_tool` | Get a tool | `tools:read` | `toolServerId`, `toolName` | — |
+    | `tool_servers_add_tool` | Add a tool | `tools:write` | `toolServerId`, `body` | `tool` |
+    | `tool_servers_update_tool` | Update a tool | `tools:write` | `toolServerId`, `toolName`, `body` | — |
+    | `tool_servers_delete_tool` | Delete a tool | `tools:write` | `toolServerId`, `toolName` | — |
+    | `tool_servers_get_definition` | Get a tool server definition | `tools:read` | `toolServerId` | — |
+
   </Accordion>
   <Accordion title="Integrations">
-    - `integrations_list_apps` — List available apps
-    - `integrations_list_connected` — List connected integrations
-    - `integrations_get_app` — Get app details
-    - `integrations_get_auth` — Check how an app authenticates
-    - `integrations_get_connection_status` — Check connection status
-    - `integrations_connect` — Connect an app account
-    - `integrations_create_server` — Create a server from an integration
-    - `integrations_list_server_tools` — List integration server tools
-    - `integrations_update_server_tools` — Change the tools exposed by a server
-    - `integrations_list_app_triggers` — List app event types
+
+    | Tool | Action | Scope | Arguments | Body fields |
+    | --- | --- | --- | --- | --- |
+    | `integrations_list_apps` | List connectable apps | `integrations:read` | — | — |
+    | `integrations_list_connected` | List connected integrations | `integrations:read` | — | — |
+    | `integrations_get_app` | Get an app | `integrations:read` | `app` | — |
+    | `integrations_get_auth` | How an app connects | `integrations:read` | `app` | — |
+    | `integrations_get_connection_status` | Get an app's connection status | `integrations:read` | `app` | — |
+    | `integrations_connect` | Connect an app account | `integrations:write` | `app` | — |
+    | `integrations_create_server` | Build an integration tool server | `integrations:write` | `app` | — |
+    | `integrations_list_server_tools` | List an integration's tools | `integrations:read` | `id` | — |
+    | `integrations_update_server_tools` | Change an integration's tools | `integrations:write` | `id`, `body` | — |
+    | `integrations_list_app_triggers` | List an app's event types | `integrations:read` | `app` | — |
+
   </Accordion>
   <Accordion title="Triggers">
-    - `triggers_list` — List triggers
-    - `triggers_get` — Get a trigger
-    - `triggers_create` — Create a trigger
-    - `triggers_update` — Edit a trigger
-    - `triggers_delete` — Delete a trigger
-    - `triggers_list_events` — List trigger deliveries
+
+    | Tool | Action | Scope | Arguments | Body fields |
+    | --- | --- | --- | --- | --- |
+    | `triggers_list` | List triggers | `triggers:read` | — | — |
+    | `triggers_get` | Get a trigger | `triggers:read` | `id` | — |
+    | `triggers_create` | Create a trigger | `triggers:write` | `body` | `toolServerId`, `triggerSlug` |
+    | `triggers_update` | Update a trigger | `triggers:write` | `id`, `body` | — |
+    | `triggers_delete` | Delete a trigger | `triggers:write` | `id` | — |
+    | `triggers_list_events` | List a trigger's deliveries | `triggers:read` | `id` | — |
+
   </Accordion>
   <Accordion title="Projects">
-    - `projects_list` — List projects
-    - `projects_get` — Get a project
-    - `projects_create` — Create a project
-    - `projects_update` — Edit a project
-    - `projects_archive` — Archive a project
-    - `projects_get_stats` — Get project statistics
-    - `projects_get_daily_costs` — Read daily costs
-    - `projects_get_monthly_costs` — Read monthly costs
+
+    | Tool | Action | Scope | Arguments | Body fields |
+    | --- | --- | --- | --- | --- |
+    | `projects_list` | List projects | `projects:read` | — | — |
+    | `projects_get` | Get a project | `projects:read` | `projectId` | — |
+    | `projects_create` | Create a project | `projects:write` | `body` | `name`, `identifier` |
+    | `projects_update` | Update a project | `projects:write` | `projectId`, `body` | — |
+    | `projects_archive` | Archive a project | `projects:write` | `projectId` | — |
+    | `projects_get_stats` | Get project stats | `projects:read` | `projectId` | — |
+    | `projects_get_daily_costs` | Get project daily costs | `projects:read` | `projectId` | — |
+    | `projects_get_monthly_costs` | Get project monthly costs | `projects:read` | `projectId` | — |
+
   </Accordion>
 </AccordionGroup>

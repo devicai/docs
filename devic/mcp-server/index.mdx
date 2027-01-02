@@ -1,12 +1,21 @@
 ---
 title: "Devic MCP Server"
-description: "Connect an AI client to Devic Platform to inspect runs, manage assistants and update knowledge bases over OAuth."
-sidebarTitle: "How to connect"
+sidebarTitle: "Overview"
+description: "Inspect agent runs, test AI assistants and manage knowledge bases in Devic Platform from Claude, Codex or another MCP client."
 ---
 
-Connect Claude, Codex or another MCP client to your existing Devic Platform account. You can inspect agent runs, ask an assistant a question or update a knowledge document.
+Ask your coding assistant what happened in a Devic agent run, check the answer against the source documents and propose a fix from the same conversation.
 
-If you want to expose your own API as an MCP server, start with [Build & manage MCPs](/devic/mcps/my-mcps/what-it-is).
+## What can you do with Devic MCP?
+
+| Goal | Try asking your client |
+| --- | --- |
+| [Investigate a run](/devic/mcp-server/inspect-runs) | Which steps completed, and what did the run cost? |
+| [Test an assistant](/devic/mcp-server/test-assistant) | Can it answer from the returns policy and flag an unknown order? |
+| [Update a knowledge base](/devic/mcp-server/update-knowledge) | Show me the proposed edit, wait for approval and verify the saved version. |
+| [Audit connected tools](/devic/mcp-server/examples#audit-a-tool-server) | Which tools could the agent use? Show their definitions without running them. |
+
+Use the hosted server to work with your Devic Platform account. To expose your own API to an AI client, see [Build your own MCP server](/devic/mcps/my-mcps/what-it-is).
 
 ## Server URL
 
@@ -15,6 +24,8 @@ https://devic.mcp.devic.ai/mcp
 ```
 
 Devic hosts this server. Your client signs you in with OAuth. You do not need an API key. Access is limited by your account permissions and the permissions you grant during sign-in.
+
+**[Connect and verify your first request →](/devic/mcp-server/quickstart)**
 
 ## How to connect
 
@@ -62,3 +73,6 @@ Grant project read access and try this first request.
 Check that you recognize the projects. Browse [available tools](/devic/mcp-server/tools), try [examples](/devic/mcp-server/examples) or [troubleshoot the connection](/devic/mcp-server/troubleshooting).
 
 In [Devic Platform → MCP](https://app.devic.ai/mcp), select **Copy as Markdown** to copy the setup instructions and tool reference.
+
+
+See [OAuth permissions](/devic/mcp-server/permissions) before enabling writes and [release notes](/devic/mcp-server/changelog) when upgrading an existing workflow.

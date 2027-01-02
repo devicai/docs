@@ -243,6 +243,7 @@
             "expanded": false,
             "pages": [
               "devic/mcp-server/index",
+              "devic/mcp-server/quickstart",
               {
                 "group": "Client guides",
                 "expanded": false,
@@ -255,9 +256,19 @@
                   "devic/mcp-server/chatgpt"
                 ]
               },
+              {
+                "group": "Use cases",
+                "pages": [
+                  "devic/mcp-server/examples",
+                  "devic/mcp-server/inspect-runs",
+                  "devic/mcp-server/test-assistant",
+                  "devic/mcp-server/update-knowledge"
+                ]
+              },
               "devic/mcp-server/tools",
-              "devic/mcp-server/examples",
-              "devic/mcp-server/troubleshooting"
+              "devic/mcp-server/permissions",
+              "devic/mcp-server/troubleshooting",
+              "devic/mcp-server/changelog"
             ]
           },
           {

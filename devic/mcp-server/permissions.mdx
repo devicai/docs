@@ -1,0 +1,35 @@
+---
+title: "Devic MCP authentication and permissions"
+sidebarTitle: "Authentication & permissions"
+description: "Understand OAuth grants, Devic project access and the effects of read and write operations."
+---
+
+Devic hosts the remote endpoint at `https://devic.mcp.devic.ai/mcp`. The client opens Devic sign-in through OAuth. You do not need to put a Devic API key in a client configuration file.
+
+A grant lets the client use selected capabilities within your existing account permissions. Check both the signed-in account and the target project. Filtering a request by project is a way to narrow results, not an access control.
+
+## Pick the permissions for the task
+
+| Task | Scopes used by the example |
+| --- | --- |
+| List projects | `projects:read` |
+| Inspect an agent and its threads by ID | `agents:read` |
+| List documents and compare versions | `documents:read` |
+| Edit a scratch document and verify it | `documents:write`, `documents:read` |
+| Create a sandbox assistant and attach a document | `assistants:write`, `documents:write` |
+| Check a tool definition | `tools:read` |
+
+Add read access for any resources you need to look up first. Integrations, memory and triggers have their own read and write scopes. See the [tool reference](/devic/mcp-server/tools) for individual calls.
+
+## Review actions before granting access
+
+- **Reads** may return private conversations, documents and financial usage data. Only connect clients authorized to process them.
+- **Writes** can change shared resources. Sending a message or starting a run may incur charges and invoke connected services.
+- **Approvals and triggers** can allow work to continue later. Check the requested action, destination and affected project before approving.
+- **Deletes and restores** can remove or overwrite content. Test in an isolated project and preserve a copy first.
+
+A request to wait for approval is a workflow instruction. Enforce restrictions with permissions and client approval settings.
+
+## Check an existing connection
+
+Refresh the tool list after changing permissions. If your client still shows the wrong account, disconnect it and sign in again. Check the grant before retrying. Never paste tokens, authorization codes or callback URLs into a support request.

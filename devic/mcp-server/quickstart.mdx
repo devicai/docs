@@ -1,0 +1,49 @@
+---
+title: "Connect to Devic and verify your first request"
+sidebarTitle: "Quickstart"
+description: "Sign in with OAuth and check project access without changing data."
+---
+
+You need a Devic account and a client that supports Streamable HTTP and OAuth. An existing project makes the first check easier, but an empty account works too.
+
+## 1. Add the remote server
+
+Copy the URL into your client's remote MCP settings. Name the connection `Devic`.
+
+```text
+https://devic.mcp.devic.ai/mcp
+```
+
+Choose your setup guide for exact commands or configuration files.
+
+- [Claude web and Desktop](/devic/mcp-server/claude) · [Claude Code](/devic/mcp-server/claude-code)
+- [Codex CLI and IDE](/devic/mcp-server/codex) · [ChatGPT](/devic/mcp-server/chatgpt)
+- [Cursor and Windsurf](/devic/mcp-server/cursor) · [VS Code](/devic/mcp-server/vscode)
+
+## 2. Sign in
+
+Connect through the client. Check the Devic account shown in the browser. Review the requested permissions. For this check, only project read access is needed. If your client requests more, review its configuration before continuing.
+
+## 3. Check project access
+
+> Use Devic to list my active projects. Return names only. Do not create or change anything.
+
+Look for a successful `projects_list` call. Compare the names with your project selector in Devic. An empty list can mean there are no active projects. If the names are unfamiliar, stop and check the account.
+
+<Accordion title="What does the tool call look like?">
+  Example arguments for a client that lets you inspect individual calls.
+
+  ```json
+  {"limit": 1}
+  ```
+
+  Example result with selected fields from a demo account. Your client may wrap the response.
+
+  ```json
+  {"projects": [{"name": "Harness Review Demo"}]}
+  ```
+</Accordion>
+
+## 4. Choose a next step
+
+[Inspect a completed run](/devic/mcp-server/inspect-runs) if your project has history. Otherwise, [try the sample support workflow](/devic/mcp-server/test-assistant) in a sandbox. If you cannot connect, [check authentication](/devic/mcp-server/troubleshooting).
