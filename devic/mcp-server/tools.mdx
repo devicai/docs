@@ -1,0 +1,127 @@
+---
+title: "Devic MCP tools"
+description: "Explore the Devic Platform tool catalog by resource and check the permissions available to your client."
+---
+
+January 2027 reference · 95 tools based on the production update. Check `tools/list` for current names, input schemas and permissions. Grouping by name does not imply authorization.
+
+Read-only requests can still return sensitive information. Review the target resource and any external effects before approving actions such as running agents or deleting documents.
+
+## Agents
+
+- `agents_list`
+- `agents_get`
+- `agents_create`
+- `agents_update`
+- `agents_delete`
+- `agents_create_thread`
+- `agents_list_threads`
+- `agents_get_thread`
+- `agents_add_thread_message`
+- `agents_handle_approval`
+- `agents_complete_thread`
+- `agents_pause_thread`
+- `agents_resume_thread`
+- `agents_get_cost_summary`
+
+## Assistants
+
+- `assistants_list`
+- `assistants_get`
+- `assistants_create`
+- `assistants_update`
+- `assistants_delete`
+- `assistants_send_message`
+- `assistants_list_chats`
+- `assistants_filter_chats`
+- `assistants_get_chat`
+- `assistants_get_chat_realtime`
+- `assistants_stop_chat`
+- `assistants_answer_tool_approvals`
+
+## Documents
+
+- `documents_list`
+- `documents_get`
+- `documents_create`
+- `documents_update`
+- `documents_delete`
+- `documents_list_versions`
+- `documents_revert_version`
+- `documents_attach`
+- `documents_detach`
+- `documents_list_folders`
+- `documents_create_folder`
+- `documents_update_folder`
+- `documents_delete_folder`
+- `documents_list_skills`
+- `documents_scaffold_skill`
+- `documents_get_skill_tree`
+- `documents_list_skill_tags`
+
+## Integrations
+
+- `integrations_list_apps`
+- `integrations_list_connected`
+- `integrations_get_app`
+- `integrations_get_auth`
+- `integrations_get_connection_status`
+- `integrations_connect`
+- `integrations_create_server`
+- `integrations_list_server_tools`
+- `integrations_update_server_tools`
+- `integrations_list_app_triggers`
+
+## Memory
+
+- `memory_list_buckets`
+- `memory_get_graph`
+- `memory_search`
+- `memory_query_graph`
+- `memory_list_entities`
+- `memory_get_entity`
+- `memory_explore`
+- `memory_list_facts`
+- `memory_get_fact_evidence`
+- `memory_list_episodes`
+- `memory_remember`
+- `memory_create_entity`
+- `memory_update_entity`
+- `memory_delete_entity`
+- `memory_merge_entities`
+- `memory_create_fact`
+- `memory_update_fact`
+- `memory_delete_fact`
+
+## Projects
+
+- `projects_list`
+- `projects_get`
+- `projects_create`
+- `projects_update`
+- `projects_archive`
+- `projects_get_stats`
+- `projects_get_daily_costs`
+- `projects_get_monthly_costs`
+
+## Tool servers
+
+- `tool_servers_list`
+- `tool_servers_get`
+- `tool_servers_delete`
+- `tool_servers_clone`
+- `tool_servers_list_tools`
+- `tool_servers_get_tool`
+- `tool_servers_add_tool`
+- `tool_servers_update_tool`
+- `tool_servers_delete_tool`
+- `tool_servers_get_definition`
+
+## Triggers
+
+- `triggers_list`
+- `triggers_get`
+- `triggers_create`
+- `triggers_update`
+- `triggers_delete`
+- `triggers_list_events`

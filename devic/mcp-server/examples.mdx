@@ -1,0 +1,22 @@
+---
+title: "Devic MCP examples"
+description: "Inspect agent costs, test a knowledge base and verify a document update."
+---
+
+Replace the project and document names with your own test data.
+
+## Investigate a run
+
+> In my selected Devic project, find the latest completed run of Order Processing Agent. Summarize the result, duration and cost. Separate run cost from daily totals. If there are no completed runs, say so.
+
+## Test an assistant
+
+> Start a new conversation with Customer Support Copilot. Ask for the returns window and the source document. Then ask about an order absent from the sample register. Report whether the assistant invented a delivery date.
+
+This starts a chat and may incur model charges. Use an isolated assistant without external actions.
+
+## Verify a write
+
+> Find the document Write Test in my sandbox. Show me its current version and propose a note summarizing DEMO-001 from Demo Order Register. Wait for approval. Then append the note once, read the document back and check the new version. Leave the register unchanged.
+
+If the update times out, read the document before retrying to avoid duplicate notes.

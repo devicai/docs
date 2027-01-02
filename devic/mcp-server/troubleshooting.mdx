@@ -1,0 +1,20 @@
+---
+title: "Troubleshoot Devic MCP"
+description: "Resolve OAuth errors, missing tools and timeouts when connecting to Devic."
+---
+
+## HTTP 401
+
+The endpoint requires OAuth. Opening it directly without a token is not a connection test. Start authorization in your MCP client using `https://devic.mcp.devic.ai/mcp`.
+
+## Missing tools or wrong account
+
+Check the signed-in account using `projects_list`. If you only granted read permissions, write tools may be absent. Reauthorize only the permissions you need, then refresh discovery. Use [the tool reference](/devic/mcp-server/tools) to check names.
+
+## A document search times out
+
+Filter by document name and project first. If you see multiple matches, select by ID before writing.
+
+## A tool server is missing
+
+Check the project filter. Compare with the servers visible to your account and confirm the server ID. An assistant’s built-in knowledge group may not be a standalone tool server.
