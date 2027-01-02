@@ -39,22 +39,7 @@
             ]
           },
           {
-            "group": "Devic MCP Server",
-            "pages": [
-              "devic/mcp-server/index",
-              "devic/mcp-server/claude",
-              "devic/mcp-server/chatgpt",
-              "devic/mcp-server/cursor",
-              "devic/mcp-server/claude-code",
-              "devic/mcp-server/codex",
-              "devic/mcp-server/vscode",
-              "devic/mcp-server/examples",
-              "devic/mcp-server/troubleshooting",
-              "devic/mcp-server/tools"
-            ]
-          },
-          {
-            "group": "MCPs",
+            "group": "Build & manage MCPs",
             "icon": "server",
             "expanded": true,
             "pages": [
@@ -250,6 +235,29 @@
             "pages": [
               "devic/cli/index",
               "devic/cli/sdk"
+            ]
+          },
+          {
+            "group": "Use Devic via MCP",
+            "icon": "plug",
+            "expanded": false,
+            "pages": [
+              "devic/mcp-server/index",
+              {
+                "group": "Client guides",
+                "expanded": false,
+                "pages": [
+                  "devic/mcp-server/claude",
+                  "devic/mcp-server/claude-code",
+                  "devic/mcp-server/codex",
+                  "devic/mcp-server/cursor",
+                  "devic/mcp-server/vscode",
+                  "devic/mcp-server/chatgpt"
+                ]
+              },
+              "devic/mcp-server/tools",
+              "devic/mcp-server/examples",
+              "devic/mcp-server/troubleshooting"
             ]
           },
           {

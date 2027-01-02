@@ -1,127 +1,123 @@
 ---
 title: "Devic MCP tools"
 description: "Explore the Devic Platform tool catalog by resource and check the permissions available to your client."
+sidebarTitle: "Available tools"
 ---
 
 The available tools depend on your Devic permissions and the OAuth scopes you approve. For the current list and input schemas, refresh the tools in your client or call `tools/list` over an authenticated MCP connection. The reference below groups tools by resource.
 
 Read-only requests can still return sensitive information. Review the target resource and any external effects before approving actions such as running agents or deleting documents.
 
-## Agents
-
-- `agents_list`
-- `agents_get`
-- `agents_create`
-- `agents_update`
-- `agents_delete`
-- `agents_create_thread`
-- `agents_list_threads`
-- `agents_get_thread`
-- `agents_add_thread_message`
-- `agents_handle_approval`
-- `agents_complete_thread`
-- `agents_pause_thread`
-- `agents_resume_thread`
-- `agents_get_cost_summary`
-
-## Assistants
-
-- `assistants_list`
-- `assistants_get`
-- `assistants_create`
-- `assistants_update`
-- `assistants_delete`
-- `assistants_send_message`
-- `assistants_list_chats`
-- `assistants_filter_chats`
-- `assistants_get_chat`
-- `assistants_get_chat_realtime`
-- `assistants_stop_chat`
-- `assistants_answer_tool_approvals`
-
-## Documents
-
-- `documents_list`
-- `documents_get`
-- `documents_create`
-- `documents_update`
-- `documents_delete`
-- `documents_list_versions`
-- `documents_revert_version`
-- `documents_attach`
-- `documents_detach`
-- `documents_list_folders`
-- `documents_create_folder`
-- `documents_update_folder`
-- `documents_delete_folder`
-- `documents_list_skills`
-- `documents_scaffold_skill`
-- `documents_get_skill_tree`
-- `documents_list_skill_tags`
-
-## Integrations
-
-- `integrations_list_apps`
-- `integrations_list_connected`
-- `integrations_get_app`
-- `integrations_get_auth`
-- `integrations_get_connection_status`
-- `integrations_connect`
-- `integrations_create_server`
-- `integrations_list_server_tools`
-- `integrations_update_server_tools`
-- `integrations_list_app_triggers`
-
-## Memory
-
-- `memory_list_buckets`
-- `memory_get_graph`
-- `memory_search`
-- `memory_query_graph`
-- `memory_list_entities`
-- `memory_get_entity`
-- `memory_explore`
-- `memory_list_facts`
-- `memory_get_fact_evidence`
-- `memory_list_episodes`
-- `memory_remember`
-- `memory_create_entity`
-- `memory_update_entity`
-- `memory_delete_entity`
-- `memory_merge_entities`
-- `memory_create_fact`
-- `memory_update_fact`
-- `memory_delete_fact`
-
-## Projects
-
-- `projects_list`
-- `projects_get`
-- `projects_create`
-- `projects_update`
-- `projects_archive`
-- `projects_get_stats`
-- `projects_get_daily_costs`
-- `projects_get_monthly_costs`
-
-## Tool servers
-
-- `tool_servers_list`
-- `tool_servers_get`
-- `tool_servers_delete`
-- `tool_servers_clone`
-- `tool_servers_list_tools`
-- `tool_servers_get_tool`
-- `tool_servers_add_tool`
-- `tool_servers_update_tool`
-- `tool_servers_delete_tool`
-- `tool_servers_get_definition`
-
-## Triggers
-
-- `triggers_list`
-- `triggers_get`
-- `triggers_create`
-- `triggers_update`
-- `triggers_delete`
-- `triggers_list_events`
+<AccordionGroup>
+  <Accordion title="Assistants">
+    - `assistants_list` — List assistants
+    - `assistants_get` — Get assistant settings
+    - `assistants_create` — Create an assistant
+    - `assistants_update` — Update an assistant
+    - `assistants_delete` — Delete an assistant
+    - `assistants_send_message` — Send a message
+    - `assistants_list_chats` — List conversations
+    - `assistants_filter_chats` — Search conversations
+    - `assistants_get_chat` — Read a conversation
+    - `assistants_get_chat_realtime` — Check live conversation status
+    - `assistants_stop_chat` — Stop a conversation run
+    - `assistants_answer_tool_approvals` — Approve or reject tool calls
+  </Accordion>
+  <Accordion title="Agents">
+    - `agents_list` — List agents
+    - `agents_get` — Get agent settings
+    - `agents_create` — Create an agent
+    - `agents_update` — Update an agent
+    - `agents_delete` — Delete an agent
+    - `agents_create_thread` — Run an agent in a new thread
+    - `agents_list_threads` — List agent threads
+    - `agents_get_thread` — Read a thread
+    - `agents_add_thread_message` — Continue a thread with a message
+    - `agents_handle_approval` — Approve or reject an action
+    - `agents_complete_thread` — Finish a thread
+    - `agents_pause_thread` — Pause a thread
+    - `agents_resume_thread` — Resume a thread
+    - `agents_get_cost_summary` — Get an agent’s cost summary
+  </Accordion>
+  <Accordion title="Knowledge & skills">
+    - `documents_list` — List knowledge documents
+    - `documents_get` — Read a document
+    - `documents_create` — Create a Markdown document
+    - `documents_update` — Edit a document
+    - `documents_delete` — Delete a document
+    - `documents_list_versions` — List document versions
+    - `documents_revert_version` — Restore an earlier version
+    - `documents_attach` — Attach a document
+    - `documents_detach` — Detach a document
+    - `documents_list_folders` — List folders
+    - `documents_create_folder` — Create a folder
+    - `documents_update_folder` — Edit a folder
+    - `documents_delete_folder` — Delete a folder
+    - `documents_list_skills` — List skills
+    - `documents_scaffold_skill` — Scaffold a skill
+    - `documents_get_skill_tree` — Read a skill’s file tree
+    - `documents_list_skill_tags` — List skill tags
+  </Accordion>
+  <Accordion title="Memory">
+    - `memory_list_buckets` — List memory buckets
+    - `memory_get_graph` — Get a graph overview
+    - `memory_search` — Search memory
+    - `memory_query_graph` — Query a graph with openCypher
+    - `memory_list_entities` — List or find entities
+    - `memory_get_entity` — Get an entity
+    - `memory_explore` — Explore related entities
+    - `memory_list_facts` — List facts
+    - `memory_get_fact_evidence` — Get evidence for a fact
+    - `memory_list_episodes` — List episodes
+    - `memory_remember` — Add text to memory
+    - `memory_create_entity` — Create an entity
+    - `memory_update_entity` — Edit an entity
+    - `memory_delete_entity` — Delete an entity
+    - `memory_merge_entities` — Merge two entities
+    - `memory_create_fact` — Create a relationship
+    - `memory_update_fact` — Update a relationship
+    - `memory_delete_fact` — Invalidate or delete a fact
+  </Accordion>
+  <Accordion title="Tool servers">
+    - `tool_servers_list` — List tool servers
+    - `tool_servers_get` — Get a tool server
+    - `tool_servers_delete` — Delete a server
+    - `tool_servers_clone` — Clone a server
+    - `tool_servers_list_tools` — List a server’s tools
+    - `tool_servers_get_tool` — Get a tool
+    - `tool_servers_add_tool` — Add a tool
+    - `tool_servers_update_tool` — Edit a tool
+    - `tool_servers_delete_tool` — Delete a tool
+    - `tool_servers_get_definition` — Get a server definition
+  </Accordion>
+  <Accordion title="Integrations">
+    - `integrations_list_apps` — List available apps
+    - `integrations_list_connected` — List connected integrations
+    - `integrations_get_app` — Get app details
+    - `integrations_get_auth` — Check how an app authenticates
+    - `integrations_get_connection_status` — Check connection status
+    - `integrations_connect` — Connect an app account
+    - `integrations_create_server` — Create a server from an integration
+    - `integrations_list_server_tools` — List integration server tools
+    - `integrations_update_server_tools` — Change the tools exposed by a server
+    - `integrations_list_app_triggers` — List app event types
+  </Accordion>
+  <Accordion title="Triggers">
+    - `triggers_list` — List triggers
+    - `triggers_get` — Get a trigger
+    - `triggers_create` — Create a trigger
+    - `triggers_update` — Edit a trigger
+    - `triggers_delete` — Delete a trigger
+    - `triggers_list_events` — List trigger deliveries
+  </Accordion>
+  <Accordion title="Projects">
+    - `projects_list` — List projects
+    - `projects_get` — Get a project
+    - `projects_create` — Create a project
+    - `projects_update` — Edit a project
+    - `projects_archive` — Archive a project
+    - `projects_get_stats` — Get project statistics
+    - `projects_get_daily_costs` — Read daily costs
+    - `projects_get_monthly_costs` — Read monthly costs
+  </Accordion>
+</AccordionGroup>

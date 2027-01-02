@@ -1,18 +1,27 @@
 ---
 title: "Connect Devic to VS Code"
 description: "Configure the remote Devic MCP server in VS Code and verify access with a read-only request."
+sidebarTitle: "VS Code"
 ---
 
-For a trusted workspace, add this configuration to `.vscode/mcp.json`. Merge the devic entry if you already have servers.
+Run **MCP: Add Server → HTTP** and enter `https://devic.mcp.devic.ai/mcp`. Alternatively, add the following configuration to `.vscode/mcp.json` in a trusted workspace.
 
 ```json
-{"servers":{"devic":{"type":"http","url":"https://devic.mcp.devic.ai/mcp"}}}
+{
+  "servers": {
+    "devic": {
+      "type": "http",
+      "url": "https://devic.mcp.devic.ai/mcp"
+    }
+  }
+}
 ```
 
-Run **MCP: List Servers** from the Command Palette, select Devic and start it. Review the URL before trusting the server. Complete browser authorization and select the Devic tools in the chat tool picker.
+Merge the `devic` entry if you already have servers. Run **MCP: List Servers**, start Devic and sign in with OAuth.
 
 ## Verify access
 
 > List document folders for the Devic project I select. Do not read document contents or make changes.
 
 Check the account and project before granting additional permissions. If the expected tools are missing, [check authentication and permissions](/devic/mcp-server/troubleshooting).
+
