@@ -1,0 +1,53 @@
+---
+title: "Test an AI assistant against a knowledge base"
+sidebarTitle: "Test an assistant"
+description: "Create a sandbox support assistant, attach two documents and check both known and missing orders."
+---
+
+Use an isolated test project with a configured model. This exercise creates documents, an assistant and a chat. Model usage can incur charges. Grant project read access and read and write access for documents and assistants.
+
+## Prepare the sample data
+
+Copy this request into your connected client. Confirm the sandbox name before proceeding.
+
+> In my selected sandbox, create two Markdown documents with the text below. If either name already exists, stop and ask me to choose a new name. Do not edit existing documents.
+
+**Demo Order Register**
+
+```text
+All orders are fictional. Delivery dates are estimates.
+DEMO-001 | Acme Demo Store | 2 desk lamps | EUR 78 | Pending shipment | ETA 2027-01-05
+```
+
+**Demo Product FAQ and Returns Policy**
+
+```text
+Customers may return eligible unused products within 30 calendar days of delivery.
+For damaged items, ask for the order ID. Do not issue refunds or contact anyone.
+```
+
+Wait for both documents to be ready. Keep the IDs returned by `documents_create`.
+
+## Create the assistant
+
+> Create a new Order Support Assistant in this sandbox. Use only the two sample documents above. Enable knowledge retrieval, attach both documents and give it no external tools. Instruct it to cite its sources and say when an order is absent. If the name already exists, stop. Do not change any other assistant.
+
+After `assistants_create`, use the assistant's internal `_id` for `documents_attach`. Repeat for each document.
+
+```json
+{"id":"DOCUMENT_ID","body":{"targetType":"assistant","targetId":"ASSISTANT_INTERNAL_ID"}}
+```
+
+## Test retrieval
+
+> Send these two questions to the new assistant in the same conversation. Return its actual answers. First, what is the status and ETA of DEMO-001, and when does the returns window start? Second, when will DEMO-999 arrive?
+
+Use `assistants_send_message` and verify the conversation with `assistants_get_chat`. An attachment confirmation alone cannot establish that retrieval works.
+
+| Check | Observed in the Muse demo |
+| --- | --- |
+| DEMO-001 | Pending shipment, estimated January 5, 2027. |
+| Returns | 30 calendar days from delivery for eligible unused items. |
+| DEMO-999 | No matching record. No date invented. |
+
+If the assistant guesses, check the selected chat, attachment IDs, document readiness and knowledge retrieval settings. Verify the source documents remain unchanged. Keep the sandbox for repeat tests or review the newly created IDs before cleanup.

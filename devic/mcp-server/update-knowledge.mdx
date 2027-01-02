@@ -1,0 +1,33 @@
+---
+title: "Update a knowledge document and verify the edit"
+sidebarTitle: "Verify a document update"
+description: "Append a delivery note safely, check the new version and avoid duplicate writes after a timeout."
+---
+
+Use a sandbox with document read and write access. Create a scratch document named **Write Test** containing a single heading and a separate **Demo Order Register** containing the following fictional row. Use distinct names if you already ran the assistant example.
+
+```text
+DEMO-101 | In transit | Estimated delivery 2027-01-08
+```
+
+## Preview the change
+
+> Find both documents by name in my sandbox. Stop if either match is ambiguous. Read both, show the current version of Write Test and draft one line about DEMO-101. Do not write anything yet.
+
+Use `documents_list` with `search` and `projectId`, then `documents_get` for each ID. Save the original version and content for comparison.
+
+## Approve and verify
+
+> Re-read Write Test. If the version changed or the note already exists, stop. Otherwise append the approved line once, preserving all existing content. Read it back, compare versions and check that Demo Order Register did not change.
+
+`documents_update` takes the full replacement text in `body.markdownContent`. Sending only the new line can overwrite existing text. This example assumes the entire previous document was the heading shown below.
+
+```json
+{"id":"SCRATCH_DOCUMENT_ID","body":{"markdownContent":"# Write Test\n\n- DEMO-101 — In transit. Estimated delivery 2027-01-08."}}
+```
+
+## Check the result
+
+In the Muse demo, the scratch document advanced from version 2 to 3, returned to `ready` and contained the note once. Your version numbers will differ.
+
+If a write times out, read the document and check `documents_list_versions` before retrying. If a rollback is needed, review the target version and any later edits with the owner before using `documents_revert_version`.

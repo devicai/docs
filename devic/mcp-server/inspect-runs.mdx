@@ -1,0 +1,31 @@
+---
+title: "Inspect an AI agent run and its cost"
+sidebarTitle: "Inspect runs & costs"
+description: "Trace a completed Devic agent thread and distinguish per-run usage from daily and monthly spend."
+---
+
+Use a project containing an agent with a completed run. Grant `projects:read` and `agents:read`. This workflow does not start a new run.
+
+## Find the right thread
+
+> List my agents in the selected project. Let me pick one. Find its most recently completed thread and report the task, start time, finish time, result and any unresolved steps. If none completed, stop.
+
+Use `agents_list` to resolve the agent ID. A client can call `agents_list_threads` with these arguments, replacing the placeholder.
+
+```json
+{"agentId":"YOUR_AGENT_ID","state":"completed","dateOrder":"desc","limit":5}
+```
+
+Check finish times if runs overlap. Page through results as needed. Pass the selected thread's `_id` to `agents_get_thread` as `threadId`.
+
+## Check the cost
+
+> Show the selected thread's recorded usage and cost if available. Then show today's and this month's totals for that agent separately. State the currency and reporting period. Do not estimate missing costs.
+
+`agents_get_cost_summary` returns agent aggregates under `today` and `currentMonth`. For project totals, use `projects_get_daily_costs` or `projects_get_monthly_costs`. Never attribute an entire period's spend to a thread.
+
+## Recorded demo result
+
+The Order Processing Agent checked DEMO-001 in about 65 seconds. It reported pending shipment and an estimated delivery of January 5, 2027. The register did not specify a next action. No customer was contacted.
+
+The recorded demo attributed USD 0.00101431 to the main operation and USD 0.00525110 to supporting work, totaling USD 0.00626541. These are historical figures for one run. If your thread only shows tokens, report those and leave the run cost unknown.

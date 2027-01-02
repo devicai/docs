@@ -1,23 +1,29 @@
 ---
 title: "Devic MCP examples"
-description: "Inspect agent costs, test a knowledge base and verify a document update."
-sidebarTitle: "Examples"
+sidebarTitle: "Choose a workflow"
+description: "Try read-only inspections first, then test changes in a sandbox."
 ---
 
-Replace the project and document names with your own test data.
+Start with a [verified connection](/devic/mcp-server/quickstart). The project and order names in these examples are fictional. Use the sample content in each guide or substitute your own test data.
 
-## Investigate a run
+| Workflow | What changes | Success check |
+| --- | --- | --- |
+| [Inspect a run](/devic/mcp-server/inspect-runs) | Nothing | The report separates run details from aggregate costs. |
+| [Test an assistant](/devic/mcp-server/test-assistant) | New documents, assistant and chat | A known order matches the source. An unknown order stays unknown. |
+| [Update a document](/devic/mcp-server/update-knowledge) | One new version of a scratch document | Reading it back shows one new line. |
 
-> In my selected Devic project, find the latest completed run of Order Processing Agent. Summarize the result, duration and cost. Separate run cost from daily totals. If there are no completed runs, say so.
+## Audit a tool server
 
-## Test an assistant
+Choose an existing server in a project you can inspect. Grant `tools:read` and project read access if you need to look up the project.
 
-> Start a new conversation with Customer Support Copilot. Ask for the returns window and the source document. Then ask about an order absent from the sample register. Report whether the assistant invented a delivery date.
+> List the tool servers I can access in my selected project. Ask me to choose one. Show each tool's name, purpose and required inputs. Do not execute any tools on that server or show credentials.
 
-This starts a chat and may incur model charges. Use an isolated assistant without external actions.
+The client can use `tool_servers_list`, `tool_servers_list_tools` and `tool_servers_get_tool`. In a demo, the Order Management Demo API exposed `get_sample_cart` and `get_sample_product`. Neither was invoked.
 
-## Verify a write
+If an expected server is missing, [check the project filter](/devic/mcp-server/troubleshooting#a-tool-server-is-missing).
 
-> Find the document Write Test in my sandbox. Show me its current version and propose a note summarizing DEMO-001 from Demo Order Register. Wait for approval. Then append the note once, read the document back and check the new version. Leave the register unchanged.
+## Review a pending approval
 
-If the update times out, read the document before retrying to avoid duplicate notes.
+> Find the paused thread I select. Summarize the proposed action, the destination and what data would leave the project. Flag missing details. Do not approve, reject or resume the thread.
+
+Use `agents_get_thread` with agent read access. If the thread omits a detail, inspect it in Devic before making a decision.
