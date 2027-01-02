@@ -1,16 +1,22 @@
 ---
 title: "Connect Devic to Claude"
 description: "Configure the remote Devic MCP server in Claude and verify access with a read-only request."
+sidebarTitle: "Claude web & Desktop"
 ---
 
-In Claude on the web, open Settings and find Connectors. Add a custom connector named Devic with the URL below. If your workspace manages connectors, ask an administrator to enable it. Connect Devic, approve access, then select the connector in a new chat.
+1. In Claude on the web or Claude Desktop, open **Settings → Connectors** and choose **Add custom connector**.
+2. Name it `Devic` and paste the server URL below.
+3. Click **Connect**, sign in with Devic and review the requested permissions.
 
 ```text
 https://devic.mcp.devic.ai/mcp
 ```
+
+Select Devic in a new chat. If your workspace manages connectors, ask an administrator to enable it. For the terminal, see [Claude Code](/devic/mcp-server/claude-code).
 
 ## Verify access
 
 > List my Devic projects and show the agents in one project I select. Do not make changes.
 
 Check the account and project before granting additional permissions. If the expected tools are missing, [check authentication and permissions](/devic/mcp-server/troubleshooting).
+

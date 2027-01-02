@@ -1,18 +1,26 @@
 ---
-title: "Connect Devic to Cursor"
+title: "Connect Devic to Cursor or Windsurf"
 description: "Configure the remote Devic MCP server in Cursor and verify access with a read-only request."
+sidebarTitle: "Cursor & Windsurf"
 ---
 
-Open Cursor settings and find MCP. To configure one project, add the following entry to the existing mcpServers object in `.cursor/mcp.json`. The example shows a complete file for a new configuration.
+In Cursor, use `~/.cursor/mcp.json` for all projects or `.cursor/mcp.json` for one project. In Windsurf or another client that uses `mcpServers`, open the client's MCP configuration file.
 
 ```json
-{"mcpServers":{"devic":{"url":"https://devic.mcp.devic.ai/mcp"}}}
+{
+  "mcpServers": {
+    "devic": {
+      "url": "https://devic.mcp.devic.ai/mcp"
+    }
+  }
+}
 ```
 
-Open the MCP settings, enable Devic and complete OAuth. Select Agent mode to use the tools.
+If you already have servers, merge the `devic` entry into `mcpServers`. Enable Devic and sign in with OAuth.
 
 ## Verify access
 
 > Show the tools available on one Devic tool server. Do not call any of them.
 
 Check the account and project before granting additional permissions. If the expected tools are missing, [check authentication and permissions](/devic/mcp-server/troubleshooting).
+

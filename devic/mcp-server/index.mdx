@@ -1,31 +1,64 @@
 ---
 title: "Devic MCP Server"
 description: "Connect an AI client to Devic Platform to inspect runs, manage assistants and update knowledge bases over OAuth."
+sidebarTitle: "How to connect"
 ---
 
-Use the hosted Devic MCP server to work with your Devic projects from an AI client. To expose your own API as a server, see [My MCPs](/devic/mcps/my-mcps/what-it-is).
+Connect Claude, Codex or another MCP client to your existing Devic Platform account. You can inspect agent runs, ask an assistant a question or update a knowledge document.
 
-## Connect
+If you want to expose your own API as an MCP server, start with [Build & manage MCPs](/devic/mcps/my-mcps/what-it-is).
 
-Copy the Streamable HTTP endpoint into a remote MCP client.
+## Server URL
 
 ```text
 https://devic.mcp.devic.ai/mcp
 ```
 
-Sign in with your Devic account and review the permissions. Start with read access to projects. You do not need an API key or a local server. Your account permissions and OAuth grants determine what you can do.
+Devic hosts this server. Your client signs you in with OAuth. You do not need an API key. Access is limited by your account permissions and the permissions you grant during sign-in.
 
-- [Claude](/devic/mcp-server/claude)
-- [ChatGPT](/devic/mcp-server/chatgpt)
-- [Cursor](/devic/mcp-server/cursor)
-- [Claude Code](/devic/mcp-server/claude-code)
-- [Codex](/devic/mcp-server/codex)
-- [VS Code](/devic/mcp-server/vscode)
+## How to connect
 
-## Check the connection
+<Tabs>
+  <Tab title="Claude">
+    **Claude web and Desktop**
 
-> Use Devic to list the projects I can access. Return their names only.
+    Open **Settings → Connectors → Add custom connector**. Name it `Devic`, paste the server URL above and click **Connect**. Sign in with your Devic account.
 
-Check that the projects belong to the intended account before enabling write access. For a first change, use a disposable document in a test project.
+    **Claude Code**
 
-[Try examples](/devic/mcp-server/examples) · [Browse tools](/devic/mcp-server/tools) · [Troubleshoot](/devic/mcp-server/troubleshooting)
+    ```bash
+    claude mcp add --transport http devic https://devic.mcp.devic.ai/mcp
+    ```
+
+    Run `/mcp`, select `devic` and choose **Authenticate**.
+
+    [Claude web and Desktop guide](/devic/mcp-server/claude) · [Claude Code guide](/devic/mcp-server/claude-code)
+  </Tab>
+  <Tab title="Codex">
+    **Codex CLI and IDE extension**
+
+    ```bash
+    codex mcp add devic --url https://devic.mcp.devic.ai/mcp
+    codex mcp login devic
+    ```
+
+    Sign in with Devic. The CLI and IDE extension share `~/.codex/config.toml`. See [manual configuration](/devic/mcp-server/codex).
+  </Tab>
+  <Tab title="Other MCP clients">
+    Add a remote server using **Streamable HTTP** and the URL above. Choose OAuth and sign in when prompted.
+
+    - [Cursor, Windsurf and clients using mcpServers](/devic/mcp-server/cursor)
+    - [VS Code](/devic/mcp-server/vscode)
+    - [ChatGPT](/devic/mcp-server/chatgpt)
+  </Tab>
+</Tabs>
+
+## Available tools
+
+Grant project read access and try this first request.
+
+> List my Devic projects by name without making changes.
+
+Check that you recognize the projects. Browse [available tools](/devic/mcp-server/tools), try [examples](/devic/mcp-server/examples) or [troubleshoot the connection](/devic/mcp-server/troubleshooting).
+
+In [Devic Platform → MCP](https://app.devic.ai/mcp), select **Copy as Markdown** to copy the setup instructions and tool reference.
