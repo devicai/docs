@@ -1,0 +1,19 @@
+---
+title: "Connect Devic to Claude Code"
+description: "Configure the remote Devic MCP server in Claude Code and verify access with a read-only request."
+---
+
+Run this from your project directory to add Devic to the local configuration.
+
+```bash
+claude mcp add --transport http devic https://devic.mcp.devic.ai/mcp
+claude mcp list
+```
+
+Open `/mcp` in Claude Code, choose Devic and complete authentication in the browser.
+
+## Verify access
+
+> List my Devic agents. Ask me to select one before looking up its last completed run and cost.
+
+Check the account and project before granting additional permissions. If the expected tools are missing, [check authentication and permissions](/devic/mcp-server/troubleshooting).

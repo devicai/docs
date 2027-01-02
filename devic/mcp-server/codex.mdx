@@ -1,0 +1,20 @@
+---
+title: "Connect Devic to Codex"
+description: "Configure the remote Devic MCP server in Codex and verify access with a read-only request."
+---
+
+Add the remote server in the Codex CLI, then authenticate in your browser.
+
+```bash
+codex mcp add devic --url https://devic.mcp.devic.ai/mcp
+codex mcp login devic
+codex mcp list
+```
+
+Start a new Codex session and use `/mcp` to check the available tools.
+
+## Verify access
+
+> List the Devic projects I can access and summarize the statistics for the project I select.
+
+Check the account and project before granting additional permissions. If the expected tools are missing, [check authentication and permissions](/devic/mcp-server/troubleshooting).
